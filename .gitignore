@@ -1,0 +1,8 @@
+
+# Local backups and private files
+*.zip
+.Rhistory
+node_modules/
+.env
+.env.*
+.vercel/

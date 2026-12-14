@@ -4,12 +4,11 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Interactive Background Particle Canvas
+   1. Interactive Background Particle Canvas & Cursor Spotlight
    -------------------------------------------------------------------------- */
 .bg-network-canvas {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -18,15 +17,32 @@
   transition: opacity 0.4s ease;
 }
 
-[data-theme="light"] .bg-network-canvas {
-  opacity: 0.45;
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+    var(--spotlight-1),
+    var(--spotlight-2) 38%,
+    transparent 70%
+  );
+  transition: opacity 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-spotlight.is-active {
+    opacity: 1;
+  }
 }
 
 /* --------------------------------------------------------------------------
    2. 3D Tilt & Specular Glare System
    -------------------------------------------------------------------------- */
 .tilt-card {
-  transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1),
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1),
               box-shadow 0.3s ease,
               border-color 0.3s ease;
   transform-style: preserve-3d;
@@ -35,9 +51,8 @@
 }
 
 .tilt-card:hover {
-  border-color: rgba(168, 85, 247, 0.45);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7),
-              0 0 30px rgba(147, 51, 234, 0.2);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .specular-glare {
@@ -48,8 +63,8 @@
   opacity: 0;
   background: radial-gradient(
     circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(255, 255, 255, 0.12),
-    rgba(168, 85, 247, 0.06) 45%,
+    var(--specular-core),
+    rgba(var(--accent-rgb), 0.06) 45%,
     transparent 80%
   );
   transition: opacity 0.35s ease;
@@ -61,42 +76,41 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Magnetic Element Physics Transitions
+   3. Magnetic Element Physics Transitions
    -------------------------------------------------------------------------- */
-.magnetic-btn,
-.magnetic-pill {
+.magnetic-btn {
   transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
   display: inline-flex;
 }
 
 /* --------------------------------------------------------------------------
-   5. Cyber HUD Status Pill (Easter Egg / System Status)
+   4. Cyber HUD Status Pill (Easter Egg / System Status)
    -------------------------------------------------------------------------- */
 .cyber-hud-badge {
   position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 1rem;
-  background: rgba(10, 12, 18, 0.92);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: var(--surface-hud);
+  border: 1px solid var(--border-glow-secondary);
   border-radius: 100px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6),
-              0 0 20px rgba(56, 189, 248, 0.25);
+  box-shadow: var(--shadow-card),
+              0 0 20px rgba(var(--accent2-rgb), 0.22);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #38bdf8;
+  color: var(--accent-secondary-text);
   font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
-  z-index: 999999;
+  z-index: 1200;
   opacity: 0;
-  transform: translateY(-15px) scale(0.95);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
@@ -109,21 +123,35 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8;
-  animation: hudPulse 1.4s infinite alternate;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 10px var(--accent-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cyber-hud-dot {
+    animation: hudPulse 1.6s infinite alternate;
+  }
 }
 
 @keyframes hudPulse {
-  0% { transform: scale(0.85); opacity: 0.7; }
-  100% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 14px #38bdf8; }
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.18); opacity: 1; box-shadow: 0 0 14px var(--accent-secondary); }
 }
 
 /* --------------------------------------------------------------------------
-   6. Page Load Entrance (Keep hero visible immediately for instant LCP/FCP)
+   5. Hero Stagger Entrance (Keep hero visible immediately for instant LCP)
    -------------------------------------------------------------------------- */
-body.page-loaded .hero-content > * {
-  animation: heroStaggerSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+@media (prefers-reduced-motion: no-preference) {
+  body.page-loaded .hero-content > * {
+    animation: heroStaggerSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  body.page-loaded .hero-eyebrow { animation-delay: 0.02s; }
+  body.page-loaded .hero-name { animation-delay: 0.06s; }
+  body.page-loaded .hero-role-headline { animation-delay: 0.1s; }
+  body.page-loaded .hero-intro-copy { animation-delay: 0.14s; }
+  body.page-loaded .hero-cta-row { animation-delay: 0.18s; }
+  body.page-loaded .hero-social-list { animation-delay: 0.22s; }
 }
 
 @keyframes heroStaggerSlide {
@@ -135,17 +163,12 @@ body.page-loaded .hero-content > * {
   }
 }
 
-body.page-loaded .hero-eyebrow { animation-delay: 0.02s; }
-body.page-loaded .hero-name { animation-delay: 0.06s; }
-body.page-loaded .hero-role-headline { animation-delay: 0.1s; }
-body.page-loaded .hero-intro-copy { animation-delay: 0.14s; }
-body.page-loaded .hero-social-list { animation-delay: 0.18s; }
-
 /* --------------------------------------------------------------------------
-   8. Reduced Motion & Performance Safeguards
+   6. Reduced Motion & Touch Safeguards
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .bg-network-canvas {
+  .bg-network-canvas,
+  .cursor-spotlight {
     display: none !important;
   }
   .tilt-card {
@@ -154,11 +177,7 @@ body.page-loaded .hero-social-list { animation-delay: 0.18s; }
   .specular-glare {
     display: none !important;
   }
-  .magnetic-btn,
-  .magnetic-pill {
+  .magnetic-btn {
     transform: none !important;
-  }
-  body.page-loaded .hero-content > * {
-    animation: none !important;
   }
 }

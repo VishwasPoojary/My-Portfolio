@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Page not found on Vishwas J Developer Portfolio.">
+  <meta name="author" content="Vishwas J">
+  <title>Page Not Found (404) | Vishwas J</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var raw = localStorage.getItem('vishwas_portfolio_prefs_v1');
+        var p = raw ? JSON.parse(raw) : {};
+        var themes = ['midnight-purple', 'pure-light', 'ocean-blue', 'cyber-emerald', 'obsidian-gold', 'crimson-red', 'arctic-blue', 'amoled-black', 'system'];
+        var accents = ['theme', 'violet', 'cyan', 'emerald', 'gold', 'crimson', 'indigo'];
+        r.setAttribute('data-theme', themes.indexOf(p.theme) !== -1 ? p.theme : 'midnight-purple');
+        r.setAttribute('data-accent', accents.indexOf(p.accent) !== -1 ? p.accent : 'theme');
+        r.setAttribute('data-particles', p.particles === false ? 'off' : 'on');
+        r.setAttribute('data-ambient', p.ambient === false ? 'off' : 'on');
+        r.setAttribute('data-grid', p.grid === false ? 'off' : 'on');
+        r.setAttribute('data-animations', p.animations === false ? 'off' : 'on');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+  <div class="ambient-glow-wrapper" aria-hidden="true">
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+    <div class="ambient-glow-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="site-header site-header-solid" id="header-wrapper">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a href="index.html#home" class="site-logo">Vishwas<span>.</span></a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+          <li><a href="index.html#education" class="nav-link">Education</a></li>
+          <li><a href="index.html#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#contact" class="btn-nav-cta">
+          <span>Let&apos;s Talk</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="not-found-main">
+    <section class="section">
+      <div class="container">
+        <div class="not-found-card surface-panel">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span> Error 404
+          </div>
+          <h1 class="not-found-title">Page Not <span class="gradient-text">Found</span></h1>
+          <p class="section-desc not-found-desc">
+            The route you followed does not exist or may have moved. Head back to the main portfolio to explore projects, skills, credentials, or contact options.
+          </p>
+          <div class="not-found-actions">
+            <a href="index.html#home" class="btn btn-primary">
+              <i class="fa-solid fa-house" aria-hidden="true"></i>
+              <span>Back to Portfolio</span>
+            </a>
+            <a href="index.html#projects" class="btn btn-secondary">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span>View Projects</span>
+            </a>
+            <a href="index.html#contact" class="btn btn-secondary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>Contact</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-shell">
+      <div class="footer-brand-col">
+        <a href="index.html#home" class="footer-logo">Vishwas<span>.</span></a>
+        <p class="footer-copyright">
+          &copy; 2026 <span class="footer-author">Vishwas J</span>. All Rights Reserved.
+        </p>
+        <p class="footer-credit">
+          Designed &amp; Developed by <span class="footer-credit-name">Vishwas J</span>
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer Quick Navigation">
+        <a href="index.html#home" class="footer-link">Home</a>
+        <a href="index.html#about" class="footer-link">About</a>
+        <a href="index.html#projects" class="footer-link">Projects</a>
+        <a href="index.html#contact" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/script.js"></script>
+</body>
+
+</html>

@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Collaborators and team members of the AdaptIQ project - Vishwas J and team.">
   <meta name="author" content="Vishwas J">
+  <link rel="canonical" href="https://vishwaspoojary.github.io/My-Portfolio/collaborators.html">
 
-  <!-- Open Graph Meta Tags -->
+  <!-- Open Graph & Social Sharing Metadata -->
   <meta property="og:title" content="AdaptIQ Project Collaborators | Vishwas J">
   <meta property="og:description" content="Meet the team members behind the AdaptIQ project.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vishwaspoojary.github.io/My-Portfolio/collaborators.html">
+  <meta property="og:image" content="https://vishwaspoojary.github.io/My-Portfolio/images/social-preview.jpg">
+  <meta property="og:image:alt" content="Portrait and portfolio branding preview of Vishwas J">
+  <meta name="twitter:card" content="summary_large_image">
 
   <title>AdaptIQ Project Collaborators | Vishwas J</title>
 
@@ -24,10 +29,32 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+  <!-- Color Scheme Support & Instant Pre-Render Theme Restoration -->
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var raw = localStorage.getItem('vishwas_portfolio_prefs_v1');
+        var p = raw ? JSON.parse(raw) : {};
+        var themes = ['midnight-purple', 'pure-light', 'ocean-blue', 'cyber-emerald', 'obsidian-gold', 'crimson-red', 'arctic-blue', 'amoled-black', 'system'];
+        var accents = ['theme', 'violet', 'cyan', 'emerald', 'gold', 'crimson', 'indigo'];
+        r.setAttribute('data-theme', themes.indexOf(p.theme) !== -1 ? p.theme : 'midnight-purple');
+        r.setAttribute('data-accent', accents.indexOf(p.accent) !== -1 ? p.accent : 'theme');
+        r.setAttribute('data-particles', p.particles === false ? 'off' : 'on');
+        r.setAttribute('data-ambient', p.ambient === false ? 'off' : 'on');
+        r.setAttribute('data-grid', p.grid === false ? 'off' : 'on');
+        r.setAttribute('data-animations', p.animations === false ? 'off' : 'on');
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Cinematic Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
 
@@ -78,21 +105,21 @@
   </header>
 
   <!-- Main Content -->
-  <main id="main-content" tabindex="-1" style="padding-top: calc(var(--nav-height) + 4rem);">
+  <main id="main-content" tabindex="-1" class="subpage-main">
     <section class="section" id="collaborators">
       <div class="container">
         
         <!-- Back to Projects Button -->
-        <div class="reveal-on-scroll" style="margin-bottom: 2.5rem;">
+        <div class="reveal-on-scroll subpage-back-row">
           <a href="index.html#projects" class="btn btn-secondary btn-sm">
-            <i class="fa-solid fa-arrow-left"></i> <span>Back to Projects</span>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Back to Projects</span>
           </a>
         </div>
 
         <!-- Section Header -->
         <div class="section-header reveal-on-scroll">
           <div class="eyebrow">
-            <span class="eyebrow-dot"></span> AdaptIQ Core Team
+            <span class="eyebrow-dot" aria-hidden="true"></span> AdaptIQ Core Team
           </div>
           <h1 class="section-title">
             Project <span class="gradient-text">Collaborators</span>
@@ -108,22 +135,25 @@
           <!-- Card 1: Ranjith Shettigar -->
           <article class="collaborator-card glass-card reveal-on-scroll">
             <div class="collaborator-avatar-wrapper">
-              <img src="images/ranjith.png" alt="Ranjith Shettigar Avatar" class="collaborator-avatar">
+              <picture>
+                <source srcset="images/avatars/ranjith.webp" type="image/webp" width="360" height="480">
+                <img src="images/ranjith.png" alt="Portrait of collaborator Ranjith Shettigar" class="collaborator-avatar" width="360" height="480" loading="lazy" decoding="async">
+              </picture>
             </div>
             <h2 class="collaborator-name">Ranjith Shettigar</h2>
-            <span class="collaborator-role">Project Lead & Architect</span>
+            <span class="collaborator-role">Project Lead &amp; Architect</span>
             <p class="collaborator-bio">
               Third-year BCA student at Dr. B.B. Hegde College leading the core software architecture and system logic for AdaptIQ.
             </p>
             <div class="collaborator-socials">
-              <a href="https://github.com/Ranjith-Shettigar" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="GitHub Profile">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/Ranjith-Shettigar" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Ranjith Shettigar GitHub profile">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/b-ranjith-d-shettigar-05450b378/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/b-ranjith-d-shettigar-05450b378/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Ranjith Shettigar LinkedIn profile">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="mailto:ranjithshettygar2006@gmail.com" class="collaborator-social-icon" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:ranjithshettygar2006@gmail.com" class="collaborator-social-icon" aria-label="Email Ranjith Shettigar">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </article>
@@ -131,22 +161,25 @@
           <!-- Card 2: Rynal D'souza -->
           <article class="collaborator-card glass-card reveal-on-scroll delay-100">
             <div class="collaborator-avatar-wrapper">
-              <img src="images/rynal.png" alt="Rynal D'souza Avatar" class="collaborator-avatar">
+              <picture>
+                <source srcset="images/avatars/rynal.webp" type="image/webp" width="395" height="480">
+                <img src="images/rynal.png" alt="Portrait of collaborator Rynal D'souza" class="collaborator-avatar" width="395" height="480" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <h2 class="collaborator-name">Rynal D'souza</h2>
-            <span class="collaborator-role">Project Lead & Architect</span>
+            <h2 class="collaborator-name">Rynal D&apos;souza</h2>
+            <span class="collaborator-role">Project Lead &amp; Architect</span>
             <p class="collaborator-bio">
               Third-year BCA student at Dr. B.B. Hegde College leading core software architecture and backend workflows for AdaptIQ.
             </p>
             <div class="collaborator-socials">
-              <a href="https://github.com/rynaldsouza02-code" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="GitHub Profile">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/rynaldsouza02-code" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Rynal D'souza GitHub profile">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/rynal-d-souza-904aa6377/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/rynal-d-souza-904aa6377/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Rynal D'souza LinkedIn profile">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="mailto:rynaldsouza02@gmail.com" class="collaborator-social-icon" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:rynaldsouza02@gmail.com" class="collaborator-social-icon" aria-label="Email Rynal D'souza">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </article>
@@ -154,22 +187,25 @@
           <!-- Card 3: Vishwas J -->
           <article class="collaborator-card glass-card reveal-on-scroll delay-150">
             <div class="collaborator-avatar-wrapper">
-              <img src="images/vishwas_profile.png?v=3" alt="Vishwas J Avatar" class="collaborator-avatar">
+              <picture>
+                <source srcset="images/avatars/vishwas_profile.webp" type="image/webp" width="480" height="270">
+                <img src="images/vishwas_profile.png" alt="Portrait of Vishwas J" class="collaborator-avatar" width="480" height="270" loading="lazy" decoding="async">
+              </picture>
             </div>
             <h2 class="collaborator-name">Vishwas J</h2>
-            <span class="collaborator-role">Firebase Setup & UI</span>
+            <span class="collaborator-role">Firebase Setup &amp; UI</span>
             <p class="collaborator-bio">
               Third-year BCA student at Dr. B.B. Hegde College leading the Firebase infrastructure, hosting, and interactive web layout for AdaptIQ.
             </p>
             <div class="collaborator-socials">
-              <a href="https://github.com/VishwasPoojary" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="GitHub Profile">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/VishwasPoojary" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Vishwas J GitHub profile">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/vishwas-poojary-819846378/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/vishwas-poojary-819846378/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Vishwas J LinkedIn profile">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="mailto:vishwaspoojary140@gmail.com" class="collaborator-social-icon" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:vishwaspoojary140@gmail.com" class="collaborator-social-icon" aria-label="Email Vishwas J">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </article>
@@ -177,7 +213,10 @@
           <!-- Card 4: Amith Shetty -->
           <article class="collaborator-card glass-card reveal-on-scroll delay-200">
             <div class="collaborator-avatar-wrapper">
-              <img src="images/amith.png" alt="Amith Shetty Avatar" class="collaborator-avatar">
+              <picture>
+                <source srcset="images/avatars/amith.webp" type="image/webp" width="353" height="480">
+                <img src="images/amith.png" alt="Portrait of collaborator Amith Shetty" class="collaborator-avatar" width="353" height="480" loading="lazy" decoding="async">
+              </picture>
             </div>
             <h2 class="collaborator-name">Amith Shetty</h2>
             <span class="collaborator-role">Firebase Setup</span>
@@ -185,14 +224,14 @@
               Third-year BCA student at Dr. B.B. Hegde College leading the Firebase cloud integration and hosting workflows for AdaptIQ.
             </p>
             <div class="collaborator-socials">
-              <a href="https://github.com/amithshetty01" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="GitHub Profile">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/amithshetty01" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Amith Shetty GitHub profile">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/amith-shetty-337958356/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/amith-shetty-337958356/" target="_blank" rel="noopener noreferrer" class="collaborator-social-icon" aria-label="Amith Shetty LinkedIn profile">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="mailto:amithshetty0805@gmail.com" class="collaborator-social-icon" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:amithshetty0805@gmail.com" class="collaborator-social-icon" aria-label="Email Amith Shetty">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </article>
@@ -208,13 +247,14 @@
       <div class="footer-copy">
         &copy; 2026 <strong>Vishwas J & AdaptIQ Team</strong>. All rights reserved.
       </div>
-      <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
-        <i class="fa-solid fa-arrow-up"></i>
+      <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
       </button>
     </div>
   </footer>
 
   <!-- Script File -->
+  <script defer src="js/theme.js"></script>
   <script defer src="js/script.js"></script>
 </body>
 </html>
