@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -100,6 +100,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/skill-universe.css">
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/gedion.css">
@@ -173,34 +174,43 @@
   <main id="main-content" tabindex="-1">
 
     <!-- ==========================================================================
-         1. HERO SECTION (Transparent Cutout over Ambient Lighting & Canvas)
+         1. HERO SECTION (Centered Studio Portrait & Layered Poster Typography)
          ========================================================================== -->
     <section class="hero hero-editorial" id="home" tabindex="-1">
-      <div class="container hero-editorial-inner">
+      <div class="container hero-stage">
+        <div class="hero-visual-composition">
+          <div class="hero-bg-wordmark hero-lockup" aria-hidden="true">
+            <span class="hero-word hero-word--solid">SOFTWARE</span>
+            <span class="hero-word hero-word--outline">DEVELOPER</span>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-portrait-aura" aria-hidden="true"></div>
+            <picture class="hero-portrait-frame">
+              <source srcset="images/vishwas-hero-portrait.webp" type="image/webp" width="960" height="800">
+              <img src="images/vishwas-hero-portrait.png"
+                alt="Vishwas J wearing glasses, a navy blue blazer, and a white t-shirt"
+                class="hero-bg-img" width="960" height="800" fetchpriority="high" loading="eager" decoding="async">
+            </picture>
+          </div>
+        </div>
+
         <div class="hero-content">
-          <p class="hero-eyebrow">
-            <span class="hero-eyebrow-line" aria-hidden="true"></span>
-            <span>HELLO, MY NAME IS</span>
-          </p>
           <h1 class="hero-name">Vishwas J</h1>
-          <p class="hero-role-headline">
-            Aspiring Software Developer &amp;<br>Cybersecurity Enthusiast
-          </p>
-          <p class="hero-intro-copy">
-            Third-year BCA student building responsive web applications and practical software projects.
-          </p>
+          <p class="hero-role-headline">Aspiring Software Developer &amp; Cybersecurity Enthusiast</p>
 
           <div class="hero-cta-row">
-            <a href="#projects" class="btn btn-primary hero-cta-btn">
+            <a href="#projects" class="btn hero-cta-btn hero-cta-btn--primary">
               <span>Explore Projects</span>
               <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
             </a>
-            <a href="assets/vishwas_resume.pdf" download="Vishwas_J_Resume.pdf" class="btn btn-secondary hero-cta-btn">
+            <a href="assets/vishwas_resume.pdf" download="Vishwas_J_Resume.pdf"
+              class="btn hero-cta-btn hero-cta-btn--glass">
               <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
               <span>Download Resume</span>
             </a>
             <button type="button" id="recruiter-mode-trigger"
-              class="btn btn-secondary hero-cta-btn hero-cta-btn--recruiter" command="show-modal"
+              class="btn hero-cta-btn hero-cta-btn--glass hero-cta-btn--recruiter" command="show-modal"
               commandfor="recruiter-mode-dialog">
               <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
               <span>Recruiter View</span>
@@ -231,16 +241,6 @@
               </a>
             </li>
           </ul>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-portrait-aura" aria-hidden="true"></div>
-          <picture class="hero-portrait-frame">
-            <source srcset="images/vishwas-hero-portrait.webp" type="image/webp" width="960" height="800">
-            <img src="images/vishwas-hero-portrait.png"
-              alt="Vishwas J wearing glasses, a navy blue blazer, and a white t-shirt"
-              class="hero-bg-img" width="960" height="800" fetchpriority="high" loading="eager" decoding="async">
-          </picture>
         </div>
       </div>
     </section>
@@ -329,170 +329,47 @@
     </section>
 
     <!-- ==========================================================================
-         3. TECHNICAL SKILLS DASHBOARD (Interactive Categories & Inspector)
+         3. SKILL UNIVERSE (Interactive Technology Network + Classic View)
          ========================================================================== -->
-    <section class="section" id="skills" tabindex="-1">
+    <!-- ==========================================================================
+         3. TECHNICAL SKILLS SECTION (Compact Domain Grid + On-Demand Skill Universe)
+         ========================================================================== -->
+    <section class="section section--compact" id="skills" tabindex="-1">
       <div class="container">
 
-        <div class="section-header reveal-on-scroll">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span> Technical Stack
+        <div class="projects-header-bar skills-header-bar reveal-on-scroll">
+          <div class="section-header projects-section-header">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span> Verified Stack
+            </div>
+            <h2 class="section-title">
+              Technical <span class="gradient-text">Skills</span>
+            </h2>
+            <p class="section-desc">
+              Technologies grouped by domain across my portfolio. Hover, focus, or tap any technology to inspect usage
+              and project links.
+            </p>
           </div>
-          <h2 class="section-title">
-            Technologies I <span class="gradient-text">Work With</span>
-          </h2>
-          <p class="section-desc">
-            Explore tools and languages used across my coursework, personal software builds, and internship projects.
-          </p>
+
+          <div class="skills-header-actions">
+            <button type="button" class="btn btn-primary btn-sm su-launch-btn" id="su-explore-universe-btn"
+              aria-haspopup="dialog" aria-controls="su-universe-dialog">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+              <span>Explore Skill Universe</span>
+            </button>
+          </div>
         </div>
 
-        <div class="skills-dashboard surface-panel reveal-on-scroll delay-100">
-          <div class="skills-dashboard-top">
-            <div class="skills-tablist" role="tablist" aria-label="Skill categories">
-              <button type="button" class="skills-tab-btn" id="tab-all" role="tab" aria-selected="true" tabindex="0"
-                data-skill-filter="all">
-                All Stack
-              </button>
-              <button type="button" class="skills-tab-btn" id="tab-programming" role="tab" aria-selected="false"
-                tabindex="-1" data-skill-filter="programming">
-                Programming &amp; Data
-              </button>
-              <button type="button" class="skills-tab-btn" id="tab-frontend" role="tab" aria-selected="false"
-                tabindex="-1" data-skill-filter="frontend">
-                Frontend &amp; UI
-              </button>
-              <button type="button" class="skills-tab-btn" id="tab-security" role="tab" aria-selected="false"
-                tabindex="-1" data-skill-filter="security">
-                Security &amp; Platforms
-              </button>
-            </div>
-            <span class="skills-count-pill" id="skills-count-pill" aria-live="polite">8 Technologies</span>
-          </div>
-
-          <div class="skills-dashboard-body">
-            <div class="skills-grid-panel" id="skills-grid-panel" role="tabpanel" aria-labelledby="tab-all"
-              tabindex="0">
-
-              <button type="button" class="skill-node is-selected" data-category="programming" data-skill-name="Python"
-                data-skill-role="Core Language & Security Logic"
-                data-skill-detail="Used to build backend evaluation logic in CyberOptimus and studied through the SWAYAM NPTEL Python for Data Science credential.">
-                <span class="skill-node-icon skill-icon--python" aria-hidden="true">
-                  <i class="fa-brands fa-python"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">Python</span>
-                  <span class="skill-node-cat">Programming</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="programming" data-skill-name="SQL"
-                data-skill-role="Relational Querying & Data Storage"
-                data-skill-detail="Applied for structured data management in CyberOptimus alongside foundational database design coursework.">
-                <span class="skill-node-icon skill-icon--sql" aria-hidden="true">
-                  <i class="fa-solid fa-database"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">SQL</span>
-                  <span class="skill-node-cat">Databases</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="programming" data-skill-name="JavaScript"
-                data-skill-role="Interactive Frontend Logic"
-                data-skill-detail="Powers dynamic UI interactions in AdaptIQ, Tech Manthan, Quiz Master, and responsive frontend components during my InAmigos Foundation internship.">
-                <span class="skill-node-icon skill-icon--js" aria-hidden="true">
-                  <i class="fa-brands fa-js"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">JavaScript</span>
-                  <span class="skill-node-cat">Interactive JS</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="frontend" data-skill-name="HTML5"
-                data-skill-role="Semantic Web Structure"
-                data-skill-detail="Used across AdaptIQ, Tech Manthan, Quiz Master, and this portfolio with semantic landmarks, dialogs, and accessible form structure.">
-                <span class="skill-node-icon skill-icon--html" aria-hidden="true">
-                  <i class="fa-brands fa-html5"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">HTML5</span>
-                  <span class="skill-node-cat">Markup</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="frontend" data-skill-name="CSS3"
-                data-skill-role="Layout Systems & Motion"
-                data-skill-detail="Applied for CSS Grid, Flexbox, responsive media queries, keyframes, and dark theme styling across personal and internship work.">
-                <span class="skill-node-icon skill-icon--css" aria-hidden="true">
-                  <i class="fa-brands fa-css3-alt"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">CSS3</span>
-                  <span class="skill-node-cat">Styling</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="frontend" data-skill-name="Responsive UI"
-                data-skill-role="Cross-Device Adaptation"
-                data-skill-detail="Building adaptive layouts tested across mobile, tablet, and desktop viewports as part of InAmigos Foundation and personal web projects.">
-                <span class="skill-node-icon skill-icon--ui" aria-hidden="true">
-                  <i class="fa-solid fa-mobile-screen-button"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">Responsive UI</span>
-                  <span class="skill-node-cat">Interface</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="security" data-skill-name="Web Security"
-                data-skill-role="Website Evaluation & Phishing Checks"
-                data-skill-detail="Applied in CyberOptimus to evaluate website security, identify phishing indicators, and support structured file inspection workflows.">
-                <span class="skill-node-icon skill-icon--security" aria-hidden="true">
-                  <i class="fa-solid fa-shield-halved"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">Web Security</span>
-                  <span class="skill-node-cat">Security Concepts</span>
-                </span>
-              </button>
-
-              <button type="button" class="skill-node" data-category="security"
-                data-skill-name="Firebase Hosting &amp; Setup" data-skill-role="Project Deployment & Configuration"
-                data-skill-detail="Handled Firebase setup and hosting workflows collaboratively during development of the AdaptIQ web application.">
-                <span class="skill-node-icon skill-icon--cloud" aria-hidden="true">
-                  <i class="fa-solid fa-server"></i>
-                </span>
-                <span class="skill-node-meta">
-                  <span class="skill-node-name">Firebase Setup</span>
-                  <span class="skill-node-cat">Cloud Platform</span>
-                </span>
-              </button>
-
-            </div>
-
-            <!-- Accessible Live Skill Context Inspector -->
-            <aside class="skill-inspector" aria-live="polite" aria-label="Selected technology context">
-              <div class="skill-inspector-eyebrow">Applied Context</div>
-              <h3 class="skill-inspector-title" id="skill-inspector-title">Python</h3>
-              <p class="skill-inspector-role" id="skill-inspector-role">Core Language &amp; Security Logic</p>
-              <p class="skill-inspector-detail" id="skill-inspector-detail">
-                Used to build backend evaluation logic in CyberOptimus and studied through the SWAYAM NPTEL Python for
-                Data Science credential.
-              </p>
-              <p class="skill-inspector-hint">Hover, tap, or focus any technology tile to inspect how it is used in real
-                projects.</p>
-            </aside>
-          </div>
+        <div class="ts-grid reveal-on-scroll delay-100" id="ts-skills-grid" aria-label="Technical skills by category">
         </div>
 
       </div>
     </section>
 
     <!-- ==========================================================================
-         4. FEATURED PROJECTS SECTION (Moving Carousel + UI Previews + Details Modal)
+         4. FEATURED PROJECTS SECTION (Moving Carousel + Compact Imageless Cards)
          ========================================================================== -->
-    <section class="section" id="projects" tabindex="-1">
+    <section class="section section--compact" id="projects" tabindex="-1">
       <div class="container">
 
         <div class="projects-header-bar reveal-on-scroll">
@@ -504,8 +381,8 @@
               Featured <span class="gradient-text">Projects</span>
             </h2>
             <p class="section-desc">
-              Practical builds spanning adaptive learning tools, web security diagnostics, and event platforms. Drag,
-              scroll, or inspect any project card.
+              Practical builds spanning adaptive learning, web security diagnostics, and event platforms. Drag, scroll, or
+              inspect any project.
             </p>
           </div>
 
@@ -530,211 +407,154 @@
             aria-label="Featured projects carousel. Use left and right arrow keys to scroll horizontally.">
             <div class="scroll-row-track projects-scroll-track" id="projects-scroll-track">
 
-              <!-- Project 01: AdaptIQ -->
+              <!-- AdaptIQ -->
               <article class="featured-project-card project-carousel-card" data-project-card="adaptiq">
-                <div class="project-preview project-preview--adaptiq" aria-hidden="true">
-                  <div class="preview-chrome">
-                    <span class="preview-dots"><i></i><i></i><i></i></span>
-                    <span class="preview-tag">UI Preview &bull; AdaptIQ</span>
-                  </div>
-                  <div class="preview-canvas">
-                    <div class="preview-adaptiq-top">
-                      <span class="preview-pill-accent">Quiz Module</span>
-                      <span class="preview-metric">Adaptive</span>
-                    </div>
-                    <div class="preview-bar-track"><span style="width: 74%;"></span></div>
-                    <div class="preview-mini-rows">
-                      <span class="preview-row-chip">Concept Review</span>
-                      <span class="preview-row-chip is-lit">Practice Track</span>
-                    </div>
+                <div class="project-card-top">
+                  <span class="project-icon-badge" aria-hidden="true">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </span>
+                  <div class="project-heading-group">
+                    <span class="project-domain">Adaptive Learning</span>
+                    <h3 class="project-title">AdaptIQ</h3>
                   </div>
                 </div>
-
-                <div class="project-card-inner">
-                  <div class="project-card-meta">
-                    <span class="project-number">01</span>
-                    <span class="project-category-pill">Adaptive Learning</span>
-                  </div>
-                  <h3 class="project-title">AdaptIQ</h3>
-                  <p class="project-desc">
-                    An adaptive web learning platform providing personalized quiz assessments and interactive study
-                    tools for students.
-                  </p>
-                  <div class="project-tech-pills">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">JavaScript</span>
-                  </div>
-                  <div class="project-actions">
-                    <a href="https://vishwaspoojary.github.io/AdaptIQ/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-primary btn-sm">
-                      <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/VishwasPoojary/AdaptIQ" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-secondary btn-sm">
-                      <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                    </a>
-                    <a href="collaborators.html" class="btn btn-secondary btn-sm">
-                      <i class="fa-solid fa-users" aria-hidden="true"></i> <span>Collaborators</span>
-                    </a>
-                    <button type="button" class="btn btn-secondary btn-sm project-details-btn"
-                      data-project-id="adaptiq">
-                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
-                    </button>
-                  </div>
+                <p class="project-desc">
+                  Adaptive web learning platform providing personalized quiz assessments and interactive study tools.
+                </p>
+                <div class="project-tech-pills">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Firebase</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://vishwaspoojary.github.io/AdaptIQ/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm">
+                    <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://github.com/VishwasPoojary/AdaptIQ" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
+                  </a>
+                  <a href="collaborators.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i> <span>Collaborators</span>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm project-details-btn"
+                    data-project-id="adaptiq">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
+                  </button>
                 </div>
               </article>
 
-              <!-- Project 02: CyberOptimus -->
+              <!-- CyberOptimus -->
               <article class="featured-project-card project-carousel-card" data-project-card="cyberoptimus">
-                <div class="project-preview project-preview--cyberoptimus" aria-hidden="true">
-                  <div class="preview-chrome">
-                    <span class="preview-dots"><i></i><i></i><i></i></span>
-                    <span class="preview-tag">UI Preview &bull; CyberOptimus</span>
-                  </div>
-                  <div class="preview-canvas">
-                    <div class="preview-cyber-scan">
-                      <span class="preview-shield"><i class="fa-solid fa-shield-halved"></i></span>
-                      <div class="preview-cyber-lines">
-                        <span class="preview-status-ok">HTTPS Evaluation</span>
-                        <span class="preview-status-warn">Phishing Signal Check</span>
-                        <span class="preview-status-ok">File Inspection</span>
-                      </div>
-                    </div>
+                <div class="project-card-top">
+                  <span class="project-icon-badge" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </span>
+                  <div class="project-heading-group">
+                    <span class="project-domain">Security Assessment</span>
+                    <h3 class="project-title">CyberOptimus</h3>
                   </div>
                 </div>
-
-                <div class="project-card-inner">
-                  <div class="project-card-meta">
-                    <span class="project-number">02</span>
-                    <span class="project-category-pill">Security Assessment</span>
-                  </div>
-                  <h3 class="project-title">CyberOptimus</h3>
-                  <p class="project-desc">
-                    An AI-assisted cybersecurity platform designed to evaluate website security, detect phishing
-                    indicators, and inspect files.
-                  </p>
-                  <div class="project-tech-pills">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">SQL</span>
-                    <span class="tech-tag">Web Security</span>
-                  </div>
-                  <div class="project-actions">
-                    <a href="https://cyberoptimus.onrender.com" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-primary btn-sm">
-                      <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-secondary btn-sm">
-                      <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                    </a>
-                    <button type="button" class="btn btn-secondary btn-sm project-details-btn"
-                      data-project-id="cyberoptimus">
-                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
-                    </button>
-                  </div>
+                <p class="project-desc">
+                  AI-assisted cybersecurity platform to evaluate website security, detect phishing indicators, and
+                  inspect files.
+                </p>
+                <div class="project-tech-pills">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Flask</span>
+                  <span class="tech-tag">SQLite</span>
+                  <span class="tech-tag">Web Security</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://cyberoptimus.onrender.com" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm">
+                    <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm project-details-btn"
+                    data-project-id="cyberoptimus">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
+                  </button>
                 </div>
               </article>
 
-              <!-- Project 03: Tech Manthan -->
+              <!-- Tech Manthan -->
               <article class="featured-project-card project-carousel-card" data-project-card="techmanthan">
-                <div class="project-preview project-preview--techmanthan" aria-hidden="true">
-                  <div class="preview-chrome">
-                    <span class="preview-dots"><i></i><i></i><i></i></span>
-                    <span class="preview-tag">UI Preview &bull; Tech Manthan</span>
-                  </div>
-                  <div class="preview-canvas">
-                    <div class="preview-fest-banner">TECH MANTHAN 6.0</div>
-                    <div class="preview-fest-grid">
-                      <span>Events</span>
-                      <span>Schedule</span>
-                      <span class="is-accent">Register</span>
-                    </div>
+                <div class="project-card-top">
+                  <span class="project-icon-badge" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                  </span>
+                  <div class="project-heading-group">
+                    <span class="project-domain">Event Web Portal</span>
+                    <h3 class="project-title">Tech Manthan</h3>
                   </div>
                 </div>
-
-                <div class="project-card-inner">
-                  <div class="project-card-meta">
-                    <span class="project-number">03</span>
-                    <span class="project-category-pill">Event Web Portal</span>
-                  </div>
-                  <h3 class="project-title">Tech Manthan</h3>
-                  <p class="project-desc">
-                    A college technical fest website facilitating event information, competition schedules, and online
-                    participant registration.
-                  </p>
-                  <div class="project-tech-pills">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">JavaScript</span>
-                  </div>
-                  <div class="project-actions">
-                    <a href="https://vishwaspoojary.github.io/Tech-Manthan-6.0/" target="_blank"
-                      rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                      <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/VishwasPoojary/Tech-Manthan-6.0" target="_blank"
-                      rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                      <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                    </a>
-                    <a href="tech-manthan-collaborators.html" class="btn btn-secondary btn-sm">
-                      <i class="fa-solid fa-users" aria-hidden="true"></i> <span>Collaborators</span>
-                    </a>
-                    <button type="button" class="btn btn-secondary btn-sm project-details-btn"
-                      data-project-id="techmanthan">
-                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
-                    </button>
-                  </div>
+                <p class="project-desc">
+                  College technical fest website facilitating event details, competition schedules, and online
+                  registration.
+                </p>
+                <div class="project-tech-pills">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Firebase</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://vishwaspoojary.github.io/Tech-Manthan-6.0/" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://github.com/VishwasPoojary/Tech-Manthan-6.0" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
+                  </a>
+                  <a href="tech-manthan-collaborators.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i> <span>Collaborators</span>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm project-details-btn"
+                    data-project-id="techmanthan">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
+                  </button>
                 </div>
               </article>
 
-              <!-- Project 04: Quiz Master -->
+              <!-- Quiz Master -->
               <article class="featured-project-card project-carousel-card" data-project-card="quizmaster">
-                <div class="project-preview project-preview--quizmaster" aria-hidden="true">
-                  <div class="preview-chrome">
-                    <span class="preview-dots"><i></i><i></i><i></i></span>
-                    <span class="preview-tag">UI Preview &bull; Quiz Master</span>
-                  </div>
-                  <div class="preview-canvas">
-                    <div class="preview-quiz-stem">Interactive Assessment Flow</div>
-                    <div class="preview-quiz-opts">
-                      <span>Option A</span>
-                      <span class="is-selected">Option B</span>
-                      <span>Option C</span>
-                      <span>Option D</span>
-                    </div>
+                <div class="project-card-top">
+                  <span class="project-icon-badge" aria-hidden="true">
+                    <i class="fa-solid fa-circle-question"></i>
+                  </span>
+                  <div class="project-heading-group">
+                    <span class="project-domain">Interactive Quiz</span>
+                    <h3 class="project-title">Quiz Master</h3>
                   </div>
                 </div>
-
-                <div class="project-card-inner">
-                  <div class="project-card-meta">
-                    <span class="project-number">04</span>
-                    <span class="project-category-pill">Interactive Quiz</span>
-                  </div>
-                  <h3 class="project-title">Quiz Master</h3>
-                  <p class="project-desc">
-                    An interactive quiz website designed for conducting technical and educational quizzes with a simple
-                    and engaging user experience.
-                  </p>
-                  <div class="project-tech-pills">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">JavaScript</span>
-                  </div>
-                  <div class="project-actions">
-                    <a href="https://vishwaspoojary.github.io/Quiz_Master/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-primary btn-sm">
-                      <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/VishwasPoojary/Quiz_Master" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-secondary btn-sm">
-                      <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                    </a>
-                    <button type="button" class="btn btn-secondary btn-sm project-details-btn"
-                      data-project-id="quizmaster">
-                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
-                    </button>
-                  </div>
+                <p class="project-desc">
+                  Interactive quiz web application for conducting technical and educational quizzes with responsive UX.
+                </p>
+                <div class="project-tech-pills">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://vishwaspoojary.github.io/Quiz_Master/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm">
+                    <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://github.com/VishwasPoojary/Quiz_Master" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm project-details-btn"
+                    data-project-id="quizmaster">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Details</span>
+                  </button>
                 </div>
               </article>
 
@@ -950,12 +770,12 @@
     </section>
 
     <!-- ==========================================================================
-         7. CERTIFICATIONS SECTION (Credential Gallery + Fullscreen Viewer)
+         7. CERTIFICATIONS SECTION (Compact Organization Gallery + Modal Inspector)
          ========================================================================== -->
-    <section class="section" id="certifications" tabindex="-1">
+    <section class="section section--compact" id="certifications" tabindex="-1">
       <div class="container">
 
-        <div class="section-header reveal-on-scroll">
+        <div class="section-header section-header--compact reveal-on-scroll">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span> Verified Credentials
           </div>
@@ -963,199 +783,116 @@
             Professional <span class="gradient-text">Certifications</span>
           </h2>
           <p class="section-desc">
-            Completed coursework and specialized credentials in AI, cloud computing, Python, and professional skills.
-            Select any certificate for full-screen inspection.
+            Credentials grouped by issuing organization. Select Inspect to explore full-resolution certificates and
+            verification links.
           </p>
         </div>
 
-        <div class="certs-grid certs-gallery">
+        <div class="certs-org-grid reveal-on-scroll delay-100">
 
-          <!-- IBM AI Fundamentals -->
-          <article class="cert-card surface-panel reveal-on-scroll">
-            <button type="button" class="cert-thumb-frame cert-lightbox-trigger"
-              data-cert-src="IBM_AI_Fundamentals_Certificate_HQ.png"
-              data-cert-preview="images/certs/ibm-ai-fundamentals.webp" data-cert-title="AI Fundamentals"
-              data-cert-issuer="IBM SkillsBuild" aria-label="Inspect AI Fundamentals certificate full screen">
-              <picture>
-                <source srcset="images/certs/ibm-ai-fundamentals.webp" type="image/webp" width="1600" height="1236">
-                <img src="IBM_AI_Fundamentals_Certificate_HQ.png"
-                  alt="IBM SkillsBuild AI Fundamentals certificate awarded to Vishwas J" class="cert-thumb-img"
-                  width="1600" height="1236" loading="lazy" decoding="async">
-              </picture>
-              <span class="cert-thumb-overlay" aria-hidden="true">
-                <i class="fa-solid fa-expand"></i>
-                <span>Full-Screen View</span>
-              </span>
-            </button>
+          <!-- IBM SkillsBuild -->
+          <article class="cert-org-card surface-panel">
+            <div class="cert-org-logo-wrap" aria-hidden="true">
+              <svg class="cert-org-logo cert-org-logo--ibm" viewBox="0 0 180 54" fill="none" role="img"
+                aria-hidden="true">
+                <!-- Authentic 8-bar IBM monogram silhouette + SkillsBuild caption -->
+                <g fill="#0F62FE">
+                  <rect x="16" y="4" width="22" height="2.4" />
+                  <rect x="16" y="8" width="22" height="2.4" />
+                  <rect x="23" y="12" width="8" height="2.4" />
+                  <rect x="23" y="16" width="8" height="2.4" />
+                  <rect x="23" y="20" width="8" height="2.4" />
+                  <rect x="23" y="24" width="8" height="2.4" />
+                  <rect x="16" y="28" width="22" height="2.4" />
+                  <rect x="16" y="32" width="22" height="2.4" />
 
-            <div class="cert-card-body">
-              <div class="cert-header">
-                <div class="cert-icon-box" aria-hidden="true">
-                  <i class="fa-solid fa-robot"></i>
-                </div>
-                <div>
-                  <h3 class="cert-title">AI Fundamentals</h3>
-                  <div class="cert-issuer">IBM SkillsBuild</div>
-                </div>
-              </div>
-              <div class="cert-action">
-                <span class="cert-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
-                <div class="cert-btn-group">
-                  <button type="button" class="btn btn-primary btn-sm cert-lightbox-trigger"
-                    data-cert-src="IBM_AI_Fundamentals_Certificate_HQ.png"
-                    data-cert-preview="images/certs/ibm-ai-fundamentals.webp" data-cert-title="AI Fundamentals"
-                    data-cert-issuer="IBM SkillsBuild">
-                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                    <span>Inspect</span>
-                  </button>
-                  <a href="IBM_AI_Fundamentals_Certificate_HQ.png" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-secondary btn-sm" aria-label="Open AI Fundamentals certificate image in new tab">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
+                  <rect x="44" y="4" width="32" height="2.4" />
+                  <rect x="78" y="4" width="4" height="2.4" opacity="0" />
+                  <rect x="44" y="8" width="35" height="2.4" />
+                  <rect x="50" y="12" width="8" height="2.4" />
+                  <rect x="72" y="12" width="9" height="2.4" />
+                  <rect x="50" y="16" width="27" height="2.4" />
+                  <rect x="50" y="20" width="27" height="2.4" />
+                  <rect x="50" y="24" width="8" height="2.4" />
+                  <rect x="72" y="24" width="9" height="2.4" />
+                  <rect x="44" y="28" width="35" height="2.4" />
+                  <rect x="44" y="32" width="32" height="2.4" />
+
+                  <rect x="86" y="4" width="16" height="2.4" />
+                  <rect x="114" y="4" width="16" height="2.4" />
+                  <rect x="86" y="8" width="18" height="2.4" />
+                  <rect x="112" y="8" width="18" height="2.4" />
+                  <rect x="92" y="12" width="14" height="2.4" />
+                  <rect x="110" y="12" width="14" height="2.4" />
+                  <rect x="92" y="16" width="32" height="2.4" />
+                  <rect x="92" y="20" width="8" height="2.4" />
+                  <rect x="103" y="20" width="10" height="2.4" />
+                  <rect x="116" y="20" width="8" height="2.4" />
+                  <rect x="92" y="24" width="8" height="2.4" />
+                  <rect x="105" y="24" width="6" height="2.4" />
+                  <rect x="116" y="24" width="8" height="2.4" />
+                  <rect x="86" y="28" width="14" height="2.4" />
+                  <rect x="106.5" y="28" width="3" height="2.4" />
+                  <rect x="116" y="28" width="14" height="2.4" />
+                  <rect x="86" y="32" width="14" height="2.4" />
+                  <rect x="116" y="32" width="14" height="2.4" />
+                </g>
+                <text x="90" y="49" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="11.5" font-weight="700" letter-spacing="0.06em">SkillsBuild</text>
+              </svg>
             </div>
+            <h3 class="cert-org-name">IBM SkillsBuild</h3>
+            <button type="button" class="btn btn-primary btn-sm cert-org-inspect-btn" data-cert-org="ibm">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i>
+              <span>Inspect</span>
+            </button>
           </article>
 
-          <!-- Infosys Cloud Computing -->
-          <article class="cert-card surface-panel reveal-on-scroll delay-100">
-            <button type="button" class="cert-thumb-frame cert-lightbox-trigger" data-cert-src="Infosys.png"
-              data-cert-preview="images/certs/infosys-cloud-computing.webp"
-              data-cert-title="Introduction to Cloud Computing" data-cert-issuer="Infosys Springboard"
-              aria-label="Inspect Introduction to Cloud Computing certificate full screen">
-              <picture>
-                <source srcset="images/certs/infosys-cloud-computing.webp" type="image/webp" width="1106" height="779">
-                <img src="Infosys.png"
-                  alt="Infosys Springboard Introduction to Cloud Computing certificate awarded to Vishwas J"
-                  class="cert-thumb-img" width="1106" height="779" loading="lazy" decoding="async">
-              </picture>
-              <span class="cert-thumb-overlay" aria-hidden="true">
-                <i class="fa-solid fa-expand"></i>
-                <span>Full-Screen View</span>
-              </span>
-            </button>
-
-            <div class="cert-card-body">
-              <div class="cert-header">
-                <div class="cert-icon-box" aria-hidden="true">
-                  <i class="fa-solid fa-cloud"></i>
-                </div>
-                <div>
-                  <h3 class="cert-title">Introduction to Cloud Computing</h3>
-                  <div class="cert-issuer">Infosys Springboard</div>
-                </div>
-              </div>
-              <div class="cert-action">
-                <span class="cert-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
-                <div class="cert-btn-group">
-                  <button type="button" class="btn btn-primary btn-sm cert-lightbox-trigger" data-cert-src="Infosys.png"
-                    data-cert-preview="images/certs/infosys-cloud-computing.webp"
-                    data-cert-title="Introduction to Cloud Computing" data-cert-issuer="Infosys Springboard">
-                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                    <span>Inspect</span>
-                  </button>
-                  <a href="Infosys.png" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"
-                    aria-label="Open Cloud Computing certificate image in new tab">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
+          <!-- Infosys Springboard -->
+          <article class="cert-org-card surface-panel">
+            <div class="cert-org-logo-wrap" aria-hidden="true">
+              <svg class="cert-org-logo cert-org-logo--infosys" viewBox="0 0 210 54" fill="none" role="img"
+                aria-hidden="true">
+                <text x="105" y="28" text-anchor="middle" fill="#007CC3"
+                  font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800"
+                  letter-spacing="-0.02em">Infosys</text>
+                <line x1="56" y1="34" x2="154" y2="34" stroke="#E86F3A" stroke-width="2" stroke-linecap="round" />
+                <text x="105" y="48" text-anchor="middle" fill="currentColor"
+                  font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700"
+                  letter-spacing="0.06em">Springboard</text>
+              </svg>
             </div>
+            <h3 class="cert-org-name">Infosys Springboard</h3>
+            <button type="button" class="btn btn-primary btn-sm cert-org-inspect-btn" data-cert-org="infosys">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i>
+              <span>Inspect</span>
+            </button>
           </article>
 
-          <!-- SWAYAM NPTEL Python -->
-          <article class="cert-card surface-panel reveal-on-scroll delay-150">
-            <button type="button" class="cert-thumb-frame cert-lightbox-trigger"
-              data-cert-src="python_for_data_science_certificate.png"
-              data-cert-preview="images/certs/python-data-science.webp" data-cert-title="Python for Data Science"
-              data-cert-issuer="SWAYAM NPTEL" aria-label="Inspect Python for Data Science certificate full screen">
-              <picture>
-                <source srcset="images/certs/python-data-science.webp" type="image/webp" width="1800" height="1290">
-                <img src="python_for_data_science_certificate.png"
-                  alt="SWAYAM NPTEL Python for Data Science Elite certificate awarded to Vishwas J"
-                  class="cert-thumb-img" width="1800" height="1290" loading="lazy" decoding="async">
-              </picture>
-              <span class="cert-thumb-overlay" aria-hidden="true">
-                <i class="fa-solid fa-expand"></i>
-                <span>Full-Screen View</span>
-              </span>
-            </button>
-
-            <div class="cert-card-body">
-              <div class="cert-header">
-                <div class="cert-icon-box" aria-hidden="true">
-                  <i class="fa-brands fa-python"></i>
-                </div>
-                <div>
-                  <h3 class="cert-title">Python for Data Science</h3>
-                  <div class="cert-issuer">SWAYAM NPTEL</div>
-                </div>
-              </div>
-              <div class="cert-action">
-                <span class="cert-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
-                <div class="cert-btn-group">
-                  <button type="button" class="btn btn-primary btn-sm cert-lightbox-trigger"
-                    data-cert-src="python_for_data_science_certificate.png"
-                    data-cert-preview="images/certs/python-data-science.webp" data-cert-title="Python for Data Science"
-                    data-cert-issuer="SWAYAM NPTEL">
-                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                    <span>Inspect</span>
-                  </button>
-                  <a href="python_for_data_science_certificate.png" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-secondary btn-sm"
-                    aria-label="Open Python for Data Science certificate image in new tab">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
+          <!-- SWAYAM NPTEL -->
+          <article class="cert-org-card surface-panel">
+            <div class="cert-org-logo-wrap" aria-hidden="true">
+              <svg class="cert-org-logo cert-org-logo--nptel" viewBox="0 0 200 54" fill="none" role="img"
+                aria-hidden="true">
+                <g transform="translate(14 7)">
+                  <circle cx="19" cy="19" r="16.5" stroke="#B91C1C" stroke-width="2.4" stroke-dasharray="4 2.5" />
+                  <circle cx="19" cy="19" r="10.5" stroke="#D97706" stroke-width="1.8" />
+                  <ellipse cx="19" cy="19" rx="3.4" ry="9.5" stroke="#991B1B" stroke-width="1.3" />
+                  <ellipse cx="19" cy="19" rx="9.5" ry="3.4" stroke="#991B1B" stroke-width="1.3" />
+                  <circle cx="19" cy="19" r="2.2" fill="#B91C1C" />
+                </g>
+                <text x="58" y="26" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="17"
+                  font-weight="800" letter-spacing="0.06em">NPTEL</text>
+                <rect x="58" y="32" width="52" height="2" rx="1" fill="#0284C7" />
+                <text x="58" y="45" fill="#0284C7" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5"
+                  font-weight="700" letter-spacing="0.1em">SWAYAM</text>
+              </svg>
             </div>
-          </article>
-
-          <!-- IBM Lifelong Skills -->
-          <article class="cert-card surface-panel reveal-on-scroll delay-200">
-            <button type="button" class="cert-thumb-frame cert-lightbox-trigger"
-              data-cert-src="LifeLong Professional.png" data-cert-preview="images/certs/ibm-lifelong-skills.webp"
-              data-cert-title="Lifelong Professional Skills" data-cert-issuer="IBM SkillsBuild"
-              aria-label="Inspect Lifelong Professional Skills certificate full screen">
-              <picture>
-                <source srcset="images/certs/ibm-lifelong-skills.webp" type="image/webp" width="1249" height="963">
-                <img src="LifeLong Professional.png"
-                  alt="IBM SkillsBuild Lifelong Professional Skills certificate awarded to Vishwas J"
-                  class="cert-thumb-img" width="1249" height="963" loading="lazy" decoding="async">
-              </picture>
-              <span class="cert-thumb-overlay" aria-hidden="true">
-                <i class="fa-solid fa-expand"></i>
-                <span>Full-Screen View</span>
-              </span>
+            <h3 class="cert-org-name">SWAYAM NPTEL</h3>
+            <button type="button" class="btn btn-primary btn-sm cert-org-inspect-btn" data-cert-org="nptel">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i>
+              <span>Inspect</span>
             </button>
-
-            <div class="cert-card-body">
-              <div class="cert-header">
-                <div class="cert-icon-box" aria-hidden="true">
-                  <i class="fa-solid fa-briefcase"></i>
-                </div>
-                <div>
-                  <h3 class="cert-title">Lifelong Professional Skills</h3>
-                  <div class="cert-issuer">IBM SkillsBuild</div>
-                </div>
-              </div>
-              <div class="cert-action">
-                <span class="cert-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
-                <div class="cert-btn-group">
-                  <button type="button" class="btn btn-primary btn-sm cert-lightbox-trigger"
-                    data-cert-src="LifeLong Professional.png" data-cert-preview="images/certs/ibm-lifelong-skills.webp"
-                    data-cert-title="Lifelong Professional Skills" data-cert-issuer="IBM SkillsBuild">
-                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                    <span>Inspect</span>
-                  </button>
-                  <a href="LifeLong Professional.png" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-secondary btn-sm"
-                    aria-label="Open Lifelong Professional Skills certificate image in new tab">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
           </article>
 
         </div>
@@ -1296,6 +1033,46 @@
 
   </main>
 
+  <!-- Contextual Technology Detail Popover (Rendered in top layer outside section stacking contexts) -->
+  <div id="ts-skill-popover" class="ts-skill-popover" popover="manual" role="region" aria-labelledby="ts-pop-name" hidden>
+    <div class="ts-pop-header">
+      <div class="ts-pop-title-group">
+        <span class="ts-pop-logo" id="ts-pop-logo" aria-hidden="true"></span>
+        <div>
+          <span class="ts-pop-cat" id="ts-pop-cat"></span>
+          <h3 class="ts-pop-name" id="ts-pop-name"></h3>
+        </div>
+      </div>
+      <button type="button" class="ts-pop-close" id="ts-pop-close" aria-label="Close technology details">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="ts-pop-purpose" id="ts-pop-purpose"></p>
+
+    <div class="ts-pop-block">
+      <span class="ts-pop-label">Verified Usage</span>
+      <p class="ts-pop-usage" id="ts-pop-usage"></p>
+    </div>
+
+    <div class="ts-pop-block" id="ts-pop-related-wrap">
+      <span class="ts-pop-label">Related Technologies</span>
+      <div class="ts-pop-pills" id="ts-pop-related"></div>
+    </div>
+
+    <div class="ts-pop-block">
+      <span class="ts-pop-label">Project Connections</span>
+      <div class="ts-pop-projects" id="ts-pop-projects"></div>
+    </div>
+
+    <div class="ts-pop-footer">
+      <button type="button" class="btn btn-secondary btn-sm ts-pop-universe-btn" id="ts-pop-universe-btn">
+        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+        <span>Inspect in Skill Universe</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Notification Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-info toast-icon" id="toast-icon" aria-hidden="true"></i>
@@ -1350,6 +1127,209 @@
   </footer>
 
   <!-- Quick Portfolio Search Dialog -->
+  <!-- On-Demand Skill Universe Modal (Lazy Activated Interactive Network) -->
+  <dialog id="su-universe-dialog" class="su-universe-dialog modal-dialog" closedby="any"
+    aria-labelledby="su-universe-modal-title">
+    <div class="su-modal-topbar">
+      <div class="su-modal-title-group">
+        <span class="eyebrow su-modal-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span> Interactive Network
+        </span>
+        <h2 id="su-universe-modal-title" class="modal-dialog-title">Skill Universe</h2>
+      </div>
+      <button type="button" class="search-dialog-close" id="su-dialog-close-btn" commandfor="su-universe-dialog"
+        command="close" aria-label="Close Skill Universe" autofocus>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="skill-universe-shell" id="skill-universe-shell">
+      <div class="su-header-bar">
+        <div class="su-mode-tablist" role="tablist" aria-label="Skills view mode">
+          <button type="button" class="su-mode-tab" id="su-tab-universe" role="tab" aria-selected="true"
+            tabindex="0" data-su-view="universe">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <span>Universe View</span>
+          </button>
+          <button type="button" class="su-mode-tab" id="su-tab-classic" role="tab" aria-selected="false"
+            tabindex="-1" data-su-view="classic">
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+            <span>Classic View</span>
+          </button>
+        </div>
+
+        <div class="su-header-right">
+          <search class="su-search-wrap">
+            <label for="su-search-input" class="visually-hidden">Search technologies</label>
+            <i class="fa-solid fa-magnifying-glass su-search-icon" aria-hidden="true"></i>
+            <input id="su-search-input" type="search" class="su-search-input"
+              placeholder="Search Python, Flask, Firebase..." autocomplete="off" spellcheck="false">
+            <button type="button" id="su-search-clear" class="su-search-clear" aria-label="Clear technology search"
+              hidden>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </search>
+          <span class="su-count-pill" id="su-count-pill" aria-live="polite">14 Technologies</span>
+        </div>
+      </div>
+
+      <div class="su-controls-bar">
+        <div class="su-filter-scroller" id="su-category-filters" role="group"
+          aria-label="Filter technologies by category">
+          <button type="button" class="su-cat-btn" data-su-category="all" aria-pressed="true">
+            <span>All Stack</span>
+            <span class="su-cat-count">14</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="programming" aria-pressed="false">
+            <span>Programming Languages</span>
+            <span class="su-cat-count">4</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="frontend" aria-pressed="false">
+            <span>Frontend Development</span>
+            <span class="su-cat-count">3</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="backend" aria-pressed="false">
+            <span>Backend Development</span>
+            <span class="su-cat-count">1</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="databases" aria-pressed="false">
+            <span>Databases</span>
+            <span class="su-cat-count">2</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="tools" aria-pressed="false">
+            <span>Development Tools</span>
+            <span class="su-cat-count">3</span>
+          </button>
+          <button type="button" class="su-cat-btn" data-su-category="other" aria-pressed="false">
+            <span>Security &amp; Concepts</span>
+            <span class="su-cat-count">1</span>
+          </button>
+        </div>
+
+        <div class="su-toolbar" id="su-canvas-toolbar" role="toolbar" aria-label="Skill Universe canvas controls">
+          <div class="su-tool-group" role="group" aria-label="Zoom controls">
+            <button type="button" class="su-tool-btn" id="su-zoom-out" aria-label="Zoom out" title="Zoom out">
+              <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+            </button>
+            <span class="su-zoom-readout" id="su-zoom-readout" aria-live="off">100%</span>
+            <button type="button" class="su-tool-btn" id="su-zoom-in" aria-label="Zoom in" title="Zoom in">
+              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="su-tool-sep" role="separator" aria-orientation="vertical"></span>
+          <div class="su-tool-group" role="group" aria-label="Layout and motion controls">
+            <button type="button" class="su-tool-btn" id="su-reset-view" title="Reset positions and zoom">
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+              <span class="su-tool-btn-label">Reset</span>
+            </button>
+            <button type="button" class="su-tool-btn" id="su-motion-toggle" title="Pause orbital animations">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+              <span class="su-tool-btn-label">Pause</span>
+            </button>
+            <button type="button" class="su-tool-btn" id="su-fullscreen-btn" aria-expanded="false"
+              title="Enter fullscreen exploration mode">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i>
+              <span class="su-tool-btn-label">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p id="su-live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <!-- Tab Panel 1: Interactive Universe View -->
+      <div class="su-tabpanel" id="su-panel-universe" role="tabpanel" aria-labelledby="su-tab-universe">
+        <div class="su-universe-workspace">
+          <div class="su-stage" id="su-stage" aria-label="Interactive Skill Universe technology constellation">
+            <div class="su-stage-glow" aria-hidden="true"></div>
+
+            <button type="button" class="su-fs-exit-btn" id="su-fs-exit-btn" aria-label="Exit fullscreen mode"
+              hidden>
+              <i class="fa-solid fa-compress" aria-hidden="true"></i>
+              <span>Exit Fullscreen</span>
+            </button>
+
+            <div class="su-viewport" id="su-viewport">
+              <svg class="su-svg-layer" id="su-svg" viewBox="0 0 1000 680" aria-hidden="true">
+                <g class="su-orbits">
+                  <circle class="su-orbit-ring su-orbit-ring--inner" cx="500" cy="340" r="184" />
+                  <circle class="su-orbit-ring su-orbit-ring--outer" cx="500" cy="340" r="306" />
+                </g>
+                <g id="su-edges"></g>
+              </svg>
+              <div class="su-nodes-layer" id="su-nodes-layer"></div>
+            </div>
+
+            <div class="su-tooltip" id="su-tooltip" role="tooltip" hidden>
+              <div class="su-tooltip-title" id="su-tooltip-title"></div>
+              <div class="su-tooltip-meta" id="su-tooltip-meta"></div>
+              <div class="su-tooltip-cta" id="su-tooltip-cta">Click to explore connections</div>
+            </div>
+
+            <div class="su-empty-state" id="su-empty-state" hidden>
+              <p class="su-info-copy">No technologies matched your current filter or search query.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="su-clear-filters-btn">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Show All Technologies</span>
+              </button>
+            </div>
+
+            <div class="su-stage-hint">
+              <span class="su-hint-pill su-hint-pill--desktop">
+                <i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i>
+                <span>Drag nodes · Drag space to pan · Click node to inspect</span>
+              </span>
+              <button type="button" class="su-hint-pill su-mobile-classic-shortcut" id="su-mobile-classic-btn">
+                <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                <span>Classic View</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="su-info-panel" id="su-info-panel" aria-live="polite"
+            aria-label="Selected technology details">
+            <div class="su-info-head">
+              <div class="su-info-logo-box" id="su-info-logo" aria-hidden="true"></div>
+              <div>
+                <span class="su-info-cat-badge" id="su-info-category">Programming Languages</span>
+                <h3 class="su-info-title" id="su-info-name">Python</h3>
+              </div>
+            </div>
+
+            <div class="su-info-block">
+              <span class="su-info-label">Purpose</span>
+              <p class="su-info-copy" id="su-info-purpose"></p>
+            </div>
+
+            <div class="su-info-block">
+              <span class="su-info-label">How I Used It</span>
+              <p class="su-info-copy" id="su-info-usage"></p>
+            </div>
+
+            <div class="su-info-block">
+              <span class="su-info-label">Related Technologies</span>
+              <div class="su-related-pills" id="su-info-related"></div>
+            </div>
+
+            <div class="su-info-block">
+              <span class="su-info-label">Portfolio Projects</span>
+              <div class="su-projects-list" id="su-info-projects"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: Classic Categorized View -->
+      <div class="su-tabpanel" id="su-panel-classic" role="tabpanel" aria-labelledby="su-tab-classic" hidden>
+        <div class="su-classic-wrap" id="su-classic-wrap"></div>
+        <div class="su-classic-empty" id="su-classic-empty" hidden>
+          No matching technologies found for this filter or search query.
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Quick Jump Portfolio Search Dialog -->
   <dialog id="portfolio-search-dialog" class="portfolio-search-dialog modal-dialog" closedby="any"
     aria-labelledby="search-dialog-title">
     <div class="search-dialog-header">
@@ -1386,45 +1366,84 @@
       </button>
     </div>
 
-    <div id="project-detail-preview" class="project-detail-preview" aria-hidden="true"></div>
-
     <p id="project-detail-summary" class="project-detail-summary"></p>
 
     <div class="project-detail-block">
-      <h2 class="project-detail-subhead">Project Scope &amp; Highlights</h2>
+      <h3 class="project-detail-subhead">Project Scope &amp; Highlights</h3>
       <ul id="project-detail-highlights" class="project-detail-list"></ul>
     </div>
 
     <div class="project-detail-block">
-      <h2 class="project-detail-subhead">Technologies Applied</h2>
+      <h3 class="project-detail-subhead">Technologies Applied</h3>
       <div id="project-detail-tags" class="project-tech-pills"></div>
     </div>
 
     <div id="project-detail-links" class="project-actions project-detail-actions"></div>
   </dialog>
 
-  <!-- Certification Full-Screen Lightbox Dialog -->
+  <!-- Organization Certification Inspector & Zoomable Viewer Dialog -->
   <dialog id="cert-lightbox-dialog" class="cert-lightbox-dialog modal-dialog" closedby="any"
     aria-labelledby="cert-lightbox-title">
-    <div class="modal-dialog-header">
-      <div>
-        <span class="cert-issuer" id="cert-lightbox-issuer">Issuer</span>
-        <h2 id="cert-lightbox-title" class="modal-dialog-title">Certificate Title</h2>
-      </div>
-      <div class="cert-lightbox-controls">
-        <a id="cert-lightbox-external" href="#" target="_blank" rel="noopener noreferrer"
-          class="btn btn-secondary btn-sm">
-          <span>Open Original</span>
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
+    <div class="modal-dialog-header cert-modal-header">
+      <div class="cert-modal-toprow">
+        <div>
+          <span class="cert-issuer-eyebrow" id="cert-lightbox-issuer">Issuing Organization</span>
+          <h2 id="cert-lightbox-title" class="modal-dialog-title">Certificate Title</h2>
+        </div>
         <button type="button" class="search-dialog-close" id="cert-lightbox-close" commandfor="cert-lightbox-dialog"
           command="close" aria-label="Close certificate preview" autofocus>
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
+      <div class="cert-lightbox-controls" role="toolbar" aria-label="Certificate inspection controls">
+        <div class="cert-zoom-group" role="group" aria-label="Certificate zoom">
+          <button type="button" class="cert-ctrl-btn" id="cert-zoom-out" aria-label="Zoom out certificate"
+            title="Zoom out (-)">
+            <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+          </button>
+          <span class="cert-zoom-readout" id="cert-zoom-readout" aria-live="off">100%</span>
+          <button type="button" class="cert-ctrl-btn" id="cert-zoom-in" aria-label="Zoom in certificate"
+            title="Zoom in (+)">
+            <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="cert-ctrl-btn" id="cert-zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button type="button" class="cert-ctrl-btn" id="cert-fullscreen-btn" aria-expanded="false"
+          title="Toggle full-screen certificate viewer">
+          <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          <span class="cert-ctrl-label">Fullscreen</span>
+        </button>
+
+        <a id="cert-verify-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-sm cert-verify-btn" hidden>
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span>Verify</span>
+        </a>
+
+        <a id="cert-lightbox-external" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span class="cert-ctrl-label">Open Original</span>
+        </a>
+      </div>
     </div>
-    <figure class="cert-lightbox-stage">
-      <img id="cert-lightbox-img" src="" alt="" class="cert-lightbox-img">
+
+    <div class="cert-selector-bar" id="cert-selector-bar" role="tablist"
+      aria-label="Certificates issued by this organization" hidden></div>
+
+    <div class="cert-meta-bar" id="cert-meta-bar"></div>
+
+    <figure class="cert-lightbox-stage" id="cert-lightbox-stage">
+      <div class="cert-stage-loader" id="cert-stage-loader" hidden>
+        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+        <span>Loading full-resolution certificate...</span>
+      </div>
+      <div class="cert-img-panwrap" id="cert-img-panwrap">
+        <img id="cert-lightbox-img" src="" alt="" class="cert-lightbox-img" decoding="async">
+      </div>
     </figure>
   </dialog>
 
@@ -1904,6 +1923,7 @@
     }
   </script>
   <script defer src="js/theme.js"></script>
+  <script defer src="js/skill-universe.js"></script>
   <script defer src="js/script.js"></script>
   <script defer src="js/effects.js"></script>
   <script defer src="js/gedion-engines.js"></script>

@@ -142,14 +142,20 @@
    5. Hero Stagger Entrance (Keep hero visible immediately for instant LCP)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  body.page-loaded .hero-content > * {
-    animation: heroStaggerSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body.page-loaded .hero-bg-wordmark {
+    animation: heroStaggerSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  body.page-loaded .hero-eyebrow { animation-delay: 0.02s; }
-  body.page-loaded .hero-name { animation-delay: 0.06s; }
-  body.page-loaded .hero-role-headline { animation-delay: 0.1s; }
-  body.page-loaded .hero-intro-copy { animation-delay: 0.14s; }
+  body.page-loaded .hero-media {
+    animation: heroStaggerSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+  }
+
+  body.page-loaded .hero-content > * {
+    animation: heroStaggerSlide 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  body.page-loaded .hero-name { animation-delay: 0.08s; }
+  body.page-loaded .hero-role-headline { animation-delay: 0.13s; }
   body.page-loaded .hero-cta-row { animation-delay: 0.18s; }
   body.page-loaded .hero-social-list { animation-delay: 0.22s; }
 }

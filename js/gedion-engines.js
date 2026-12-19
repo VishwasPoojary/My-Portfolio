@@ -31,99 +31,144 @@
           id: 'python',
           name: 'Python',
           aliases: ['python', 'py', 'pyhton'],
-          category: 'Programming & Data',
+          category: 'Programming Languages',
+          categoryId: 'programming',
+          projects: ['cyberoptimus'],
           detail:
-            'Used to build backend evaluation logic in CyberOptimus and studied through the SWAYAM NPTEL Python for Data Science credential.',
+            'Used to build backend evaluation logic in CyberOptimus and studied through the SWAYAM NPTEL Python for Data Science (Elite) credential.',
         },
         {
-          id: 'sql',
-          name: 'SQL',
-          aliases: ['sql', 'database', 'databases', 'relational', 'sqlite'],
-          category: 'Programming & Data',
+          id: 'java',
+          name: 'Java',
+          aliases: ['java'],
+          category: 'Programming Languages',
+          categoryId: 'programming',
+          projects: [],
           detail:
-            'Applied for structured data management in CyberOptimus alongside foundational database design coursework (with SQLite also listed on his resume PDF).',
+            'Listed under Programming on Vishwas J’s downloadable resume PDF (assets/vishwas_resume.pdf) and practiced during BCA software coursework.',
         },
         {
           id: 'javascript',
           name: 'JavaScript',
           aliases: ['javascript', 'js', 'vanilla', 'es6', 'javscript', 'ecmascript'],
-          category: 'Programming & Data',
+          category: 'Programming Languages',
+          categoryId: 'programming',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster', 'cyberoptimus'],
           detail:
-            'Powers dynamic UI interactions in AdaptIQ, Tech Manthan, Quiz Master, and responsive frontend components during his InAmigos Foundation internship.',
+            'Powers dynamic UI interactions in AdaptIQ, Tech Manthan 6.0, Quiz Master, CyberOptimus, this portfolio, and frontend components during his InAmigos Foundation internship.',
+        },
+        {
+          id: 'sql',
+          name: 'SQL',
+          aliases: ['sql', 'relational', 'relational database'],
+          category: 'Programming Languages',
+          categoryId: 'programming',
+          projects: ['cyberoptimus'],
+          detail:
+            'Applied for structured data management in CyberOptimus alongside foundational database design coursework.',
         },
         {
           id: 'html5',
           name: 'HTML5',
           aliases: ['html', 'html5', 'markup', 'semantic'],
-          category: 'Frontend & UI',
+          category: 'Frontend Development',
+          categoryId: 'frontend',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster', 'cyberoptimus'],
           detail:
-            'Used across AdaptIQ, Tech Manthan, Quiz Master, and this portfolio with semantic landmarks, dialogs, and accessible form structure.',
+            'Used across AdaptIQ, Tech Manthan 6.0, Quiz Master, CyberOptimus, InAmigos Foundation work, and this portfolio with semantic landmarks, dialogs, and accessible form structure.',
         },
         {
           id: 'css3',
           name: 'CSS3',
           aliases: ['css', 'css3', 'flexbox', 'grid', 'styling', 'stylesheets'],
-          category: 'Frontend & UI',
+          category: 'Frontend Development',
+          categoryId: 'frontend',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster', 'cyberoptimus'],
           detail:
-            'Applied for CSS Grid, Flexbox, responsive media queries, keyframe animations, and multi-theme styling across personal and internship work.',
+            'Applied for CSS Grid, Flexbox, responsive media queries, keyframe animations, and multi-theme styling across personal and internship projects.',
         },
         {
           id: 'responsive-ui',
           name: 'Responsive UI',
-          aliases: ['responsive', 'cross-device', 'ui', 'ux', 'frontend', 'web design'],
-          category: 'Frontend & UI',
+          aliases: ['responsive', 'responsive ui', 'cross-device', 'ui', 'ux', 'frontend', 'web design'],
+          category: 'Frontend Development',
+          categoryId: 'frontend',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster'],
           detail:
-            'Building adaptive layouts tested across mobile, tablet, and desktop viewports as part of InAmigos Foundation and personal web projects.',
-        },
-        {
-          id: 'web-security',
-          name: 'Web Security',
-          aliases: ['web security', 'cybersecurity', 'cyber', 'phishing', 'scanner', 'infosec'],
-          category: 'Security & Platforms',
-          detail:
-            'Applied in CyberOptimus to evaluate website security posture, detect phishing indicators, and support structured file inspection workflows.',
-        },
-        {
-          id: 'firebase',
-          name: 'Firebase Hosting & Setup',
-          aliases: ['firebase', 'hosting', 'firebase setup'],
-          category: 'Security & Platforms',
-          detail:
-            'Handled Firebase setup and hosting workflows collaboratively during development of AdaptIQ (and noted for Tech Manthan on his resume).',
-        },
-      ],
-      resumeAdditional: [
-        {
-          id: 'java',
-          name: 'Java',
-          aliases: ['java'],
-          note: 'Listed under Programming on his downloadable resume PDF (assets/vishwas_resume.pdf).',
+            'Building adaptive layouts tested across mobile, tablet, and desktop viewports as part of InAmigos Foundation, AdaptIQ, and Tech Manthan 6.0.',
         },
         {
           id: 'flask',
           name: 'Flask',
           aliases: ['flask'],
-          note: 'Listed on his downloadable resume PDF under Web Development and the CyberOptimus backend stack.',
+          category: 'Backend Development',
+          categoryId: 'backend',
+          projects: ['cyberoptimus'],
+          detail:
+            'Listed on his downloadable resume PDF under Web Development and used as the Python backend framework in CyberOptimus.',
         },
         {
           id: 'sqlite',
           name: 'SQLite',
           aliases: ['sqlite'],
-          note: 'Listed on his downloadable resume PDF under Databases and CyberOptimus.',
+          category: 'Databases',
+          categoryId: 'databases',
+          projects: ['cyberoptimus'],
+          detail:
+            'Listed on his downloadable resume PDF under Databases and used alongside Python and Flask in CyberOptimus.',
+        },
+        {
+          id: 'firebase',
+          name: 'Firebase',
+          aliases: ['firebase', 'hosting', 'firebase setup', 'firebase hosting'],
+          category: 'Databases',
+          categoryId: 'databases',
+          projects: ['adaptiq', 'techmanthan'],
+          detail:
+            'Handled Firebase setup and hosting workflows collaboratively during AdaptIQ, and listed for Tech Manthan 6.0 and Databases on his resume.',
         },
         {
           id: 'git',
-          name: 'Git & GitHub',
-          aliases: ['git', 'github', 'version control'],
-          note: 'Listed under Tools on his downloadable resume PDF and used across his repositories.',
+          name: 'Git',
+          aliases: ['git', 'version control'],
+          category: 'Development Tools',
+          categoryId: 'tools',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster'],
+          detail:
+            'Listed under Tools on his downloadable resume PDF and used for source tracking across his repositories.',
+        },
+        {
+          id: 'github',
+          name: 'GitHub',
+          aliases: ['github'],
+          category: 'Development Tools',
+          categoryId: 'tools',
+          projects: ['adaptiq', 'techmanthan', 'quizmaster'],
+          detail:
+            'Listed under Tools on his resume PDF and used to host source repositories and GitHub Pages deployments for AdaptIQ, Tech Manthan 6.0, Quiz Master, and this portfolio.',
         },
         {
           id: 'vscode',
           name: 'VS Code',
           aliases: ['vscode', 'vs code', 'visual studio code'],
-          note: 'Listed under Tools on his downloadable resume PDF.',
+          category: 'Development Tools',
+          categoryId: 'tools',
+          projects: [],
+          detail:
+            'Listed under Tools on his downloadable resume PDF as his primary development editor.',
+        },
+        {
+          id: 'web-security',
+          name: 'Web Security',
+          aliases: ['web security', 'cybersecurity', 'cyber', 'phishing', 'scanner', 'infosec'],
+          category: 'Security & Concepts',
+          categoryId: 'other',
+          projects: ['cyberoptimus'],
+          detail:
+            'Applied in CyberOptimus to evaluate website security posture, detect phishing indicators, check password strength, and support file inspection workflows.',
         },
       ],
+      resumeAdditional: [],
       unlistedCommonTech: [
         'react', 'angular', 'vue', 'svelte', 'nextjs', 'next.js', 'typescript', 'node', 'nodejs',
         'express', 'django', 'spring', 'c++', 'cpp', 'csharp', 'c#', 'rust', 'golang',
@@ -273,7 +318,8 @@
      ========================================================================== */
   const VOCABULARY = [
     'vishwas', 'about', 'who', 'yourself', 'background', 'location', 'kundapura', 'gangolli',
-    'skills', 'skill', 'stack', 'technology', 'technologies', 'programming', 'languages', 'language',
+    'skills', 'skill', 'universe', 'classic', 'stack', 'technology', 'technologies', 'programming', 'languages', 'language',
+    'frontend', 'backend', 'databases', 'database', 'tools', 'filter', 'highlight', 'focus', 'select',
     'python', 'javascript', 'html', 'html5', 'css', 'css3', 'sql', 'sqlite', 'flask', 'java',
     'firebase', 'responsive', 'cybersecurity', 'security', 'phishing', 'git', 'github', 'vscode',
     'project', 'projects', 'adaptiq', 'cyberoptimus', 'techmanthan', 'quizmaster',
@@ -842,12 +888,103 @@
       }
     }
 
+    // 5b. Skill Universe Commands: Highlight Tech, Filter Category, Open Universe/Classic View
+    if (global.SkillUniverseAPI) {
+      const hasSkillActionVerb = /\b(highlight|focus|select|locate|spotlight|pinpoint|inspect|show)\b/.test(norm);
+      const mentionsUniverse = /\b(skill universe|universe|skills section|classic view|constellation)\b/.test(norm);
+
+      // Highlight a specific technology node (avoid stealing general coding prompts or "explain CyberOptimus")
+      if (hasSkillActionVerb && (!/\bexplain\b/.test(norm) || mentionsUniverse)) {
+        const matchedSkill = PORTFOLIO_KB.skills.portfolio.find((s) =>
+          s.aliases.some((alias) => tokens.includes(alias) || (alias.includes(' ') && norm.includes(alias)))
+        );
+        const mentionsProjectName = Object.values(PORTFOLIO_KB.projects).some((p) =>
+          tokens.includes(p.id) || p.aliases.some((a) => norm.includes(a))
+        );
+        if (matchedSkill && !mentionsProjectName && (/\b(highlight|focus|select|locate|spotlight|pinpoint)\b/.test(norm) || mentionsUniverse)) {
+          const res = global.SkillUniverseAPI.highlightSkill(matchedSkill.id, { scroll: true, openUniverse: true });
+          if (res?.ok) {
+            const projActions = (matchedSkill.projects || [])
+              .map((pid) => PORTFOLIO_KB.projects[pid])
+              .filter(Boolean)
+              .map((p) => ({
+                label: `Open ${p.title} Details`,
+                icon: 'fa-solid fa-circle-info',
+                kind: 'projectDetail',
+                projectId: p.id,
+              }));
+            return {
+              ok: true,
+              topic: 'skills',
+              entity: matchedSkill.id,
+              shouldMinimizeMobile: true,
+              paragraphs: [
+                `Highlighted **${res.skill.name}** (${res.skill.categoryLabel}) in **Skill Universe** and opened its info panel.`,
+                matchedSkill.detail,
+              ],
+              actions: [...projActions, ACTION_PILLS.projects],
+            };
+          }
+        }
+      }
+
+      // Filter technologies by category
+      const isFilterIntent =
+        /\b(filter|show|display|view|only)\b/.test(norm) &&
+        !/\b(theme|mode|project|projects|certificate|certificates)\b/.test(norm);
+      if (isFilterIntent) {
+        const categoryPatterns = [
+          { id: 'programming', re: /\b(programming|programming languages?|coding languages?)\b/ },
+          { id: 'frontend', re: /\b(frontend|front end|ui skills?)\b/ },
+          { id: 'backend', re: /\b(backend|back end|server)\b/ },
+          { id: 'databases', re: /\b(database|databases|db|storage)\b/ },
+          { id: 'tools', re: /\b(development tools?|dev tools?|tools?)\b/ },
+          { id: 'other', re: /\b(security( & concepts)?|web security|cybersecurity concepts?)\b/ },
+          { id: 'all', re: /\b(all skills?|all stack|all technologies|clear filter|reset filter)\b/ },
+        ];
+        const catMatch = categoryPatterns.find((c) => c.re.test(norm));
+        if (catMatch) {
+          const res = global.SkillUniverseAPI.filterByCategory(catMatch.id, { scroll: true });
+          if (res?.ok) {
+            return {
+              ok: true,
+              topic: 'skills',
+              entity: null,
+              shouldMinimizeMobile: true,
+              paragraphs: [
+                `Filtered **Skill Universe** to **${res.categoryLabel}** (${res.count} ${res.count === 1 ? 'technology' : 'technologies'}).`,
+              ],
+              bullets: res.skills.length > 0 ? [`Matching Stack: ${res.skills.join(', ')}`] : undefined,
+              actions: [ACTION_PILLS.skills],
+            };
+          }
+        }
+      }
+
+      // Switch Skill Universe view mode or open Skill Universe directly
+      if (/\b(open|show|switch|go to|scroll to|navigate to|view)\b/.test(norm) && /\b(skill universe|classic view|universe view)\b/.test(norm)) {
+        const targetView = /\bclassic\b/.test(norm) ? 'classic' : 'universe';
+        const res = global.SkillUniverseAPI.openSection({ view: targetView, scroll: true });
+        if (res?.ok) {
+          return {
+            ok: true,
+            topic: 'skills',
+            entity: null,
+            shouldMinimizeMobile: true,
+            paragraphs: [
+              `Opened **Skill Universe** in **${targetView === 'classic' ? 'Classic View' : 'Universe View'}**.`,
+            ],
+          };
+        }
+      }
+    }
+
     // 6. Navigation commands to verified section anchors
-    if (/\b(go to|scroll to|navigate to|jump to|take me to|show section|visit section|open section|show me the)\b/.test(norm)) {
+    if (/\b(go to|scroll to|navigate to|jump to|take me to|show section|visit section|open section|show me the|open)\b/.test(norm)) {
       const sectionTargets = [
         { keys: ['home', 'top', 'hero'], selector: '#home', label: 'Home' },
         { keys: ['about'], selector: '#about', label: 'About' },
-        { keys: ['skills', 'stack', 'technologies'], selector: '#skills', label: 'Skills' },
+        { keys: ['skills', 'skill universe', 'stack', 'technologies'], selector: '#skills', label: 'Skill Universe' },
         { keys: ['projects', 'work', 'carousel'], selector: '#projects', label: 'Projects' },
         { keys: ['experience', 'internship'], selector: '#experience', label: 'Experience' },
         { keys: ['education', 'roadmap', 'academic'], selector: '#education', label: 'Education' },
@@ -1039,41 +1176,80 @@
       return null; // Let Router pass this to Advanced AI (or Instant prompt offering Advanced AI)
     }
 
-    // 6. Specific technology inquiry ("Does he know Python?", "Does he know Rust?")
+    // 6. Specific technology inquiry ("Does he know Python?", "Which projects use Flask?", "Does he know Rust?")
     const askedPortfolioSkill = PORTFOLIO_KB.skills.portfolio.find((s) =>
-      s.aliases.some((alias) => tokens.includes(alias) || (alias.includes(' ') && joined.includes(alias)))
-    );
-    const askedResumeSkill = PORTFOLIO_KB.skills.resumeAdditional.find((s) =>
       s.aliases.some((alias) => tokens.includes(alias) || (alias.includes(' ') && joined.includes(alias)))
     );
     const askedUnlisted = PORTFOLIO_KB.skills.unlistedCommonTech.find((t) => tokens.includes(t) || new RegExp(`(^|\\s)${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`).test(raw));
 
-    const looksLikeSkillPossession =
-      hasAny(['vishwas', 'he', 'his', 'know', 'does', 'can', 'skill', 'skills', 'experience', 'used', 'familiar']) ||
-      tokens.length <= 2;
+    const asksProjectsForSkill =
+      askedPortfolioSkill &&
+      hasAny(['project', 'projects', 'built', 'used', 'using', 'applied', 'where', 'which']);
 
-    if (askedPortfolioSkill && looksLikeSkillPossession && !hasAny(['projects', 'project', 'certifications', 'certification', 'resume'])) {
+    if (asksProjectsForSkill) {
+      const linked = (askedPortfolioSkill.projects || [])
+        .map((pid) => PORTFOLIO_KB.projects[pid])
+        .filter(Boolean);
+      const projActions = linked.map((p) => ({
+        label: `Open ${p.title} Details`,
+        icon: 'fa-solid fa-circle-info',
+        kind: 'projectDetail',
+        projectId: p.id,
+      }));
       return {
         topic: 'skills',
         entity: askedPortfolioSkill.id,
         paragraphs: [
-          `Yes — **${askedPortfolioSkill.name}** (${askedPortfolioSkill.category}) is in Vishwas J's portfolio stack.`,
+          linked.length > 0
+            ? `**${askedPortfolioSkill.name}** (${askedPortfolioSkill.category}) is linked to **${linked.map((p) => p.title).join(', ')}**:`
+            : `**${askedPortfolioSkill.name}** (${askedPortfolioSkill.category}) has no standalone featured project card linked yet.`,
           askedPortfolioSkill.detail,
         ],
-        actions: [ACTION_PILLS.skills, ACTION_PILLS.projects],
-        followUps: ['What programming languages does he know?', 'Explain CyberOptimus'],
+        actions: [
+          {
+            label: `Highlight ${askedPortfolioSkill.name} in Universe`,
+            icon: 'fa-solid fa-diagram-project',
+            kind: 'highlightSkill',
+            skillId: askedPortfolioSkill.id,
+          },
+          ...projActions,
+        ],
+        followUps: [`Highlight ${askedPortfolioSkill.name}`, 'Show all technical skills'],
       };
     }
 
-    if (askedResumeSkill && looksLikeSkillPossession && !askedPortfolioSkill) {
+    const looksLikeSkillPossession =
+      hasAny(['vishwas', 'he', 'his', 'know', 'does', 'can', 'skill', 'skills', 'experience', 'used', 'familiar', 'explain', 'tell']) ||
+      tokens.length <= 2;
+
+    if (askedPortfolioSkill && looksLikeSkillPossession && !hasAny(['certifications', 'certification', 'resume'])) {
+      const linked = (askedPortfolioSkill.projects || [])
+        .map((pid) => PORTFOLIO_KB.projects[pid])
+        .filter(Boolean);
+      const projActions = linked.slice(0, 2).map((p) => ({
+        label: `Open ${p.title} Details`,
+        icon: 'fa-solid fa-circle-info',
+        kind: 'projectDetail',
+        projectId: p.id,
+      }));
       return {
         topic: 'skills',
-        entity: askedResumeSkill.id,
+        entity: askedPortfolioSkill.id,
         paragraphs: [
-          `Yes — **${askedResumeSkill.name}** appears on Vishwas J's resume.`,
-          askedResumeSkill.note,
+          `Yes — **${askedPortfolioSkill.name}** (${askedPortfolioSkill.category}) is in Vishwas J's Skill Universe.`,
+          askedPortfolioSkill.detail,
         ],
-        actions: [ACTION_PILLS.resume, ACTION_PILLS.skills],
+        bullets: linked.length > 0 ? [`Connected Projects: ${linked.map((p) => p.title).join(', ')}`] : undefined,
+        actions: [
+          {
+            label: `Highlight ${askedPortfolioSkill.name} in Universe`,
+            icon: 'fa-solid fa-diagram-project',
+            kind: 'highlightSkill',
+            skillId: askedPortfolioSkill.id,
+          },
+          ...projActions,
+        ],
+        followUps: ['What programming languages does he know?', 'Filter Databases in Skill Universe'],
       };
     }
 
@@ -1083,7 +1259,7 @@
         entity: null,
         paragraphs: [
           `**${askedUnlisted.toUpperCase()}** is not listed in Vishwas J's current portfolio or resume.`,
-          'His website lists Python, SQL, JavaScript, HTML5, CSS3, Responsive UI, Web Security, and Firebase Setup (and his resume PDF additionally lists Java, Flask, SQLite, Git, GitHub, and VS Code).',
+          'His Skill Universe covers Python, Java, JavaScript, SQL, HTML5, CSS3, Responsive UI, Flask, SQLite, Firebase, Git, GitHub, VS Code, and Web Security.',
         ],
         actions: [ACTION_PILLS.skills, ACTION_PILLS.resume],
       };
@@ -1158,20 +1334,26 @@
       };
     }
 
-    // 12. Technical Stack / Programming Languages overview
-    if (hasAny(['skill', 'skills', 'stack', 'technology', 'technologies', 'programming', 'languages', 'language', 'tools']) && hasAny(['vishwas', 'he', 'his', 'know', 'work', 'what', 'which', 'portfolio'])) {
+    // 12. Technical Stack / Programming Languages / Category overview
+    if (hasAny(['skill', 'skills', 'universe', 'stack', 'technology', 'technologies', 'programming', 'languages', 'language', 'tools', 'frontend', 'backend', 'databases', 'database']) && hasAny(['vishwas', 'he', 'his', 'know', 'work', 'what', 'which', 'portfolio', 'use', 'uses', 'show', 'list'])) {
       return {
         topic: 'skills',
         entity: null,
-        paragraphs: ['Vishwas J highlights 8 core technologies on the website stack dashboard:'],
+        paragraphs: ['Vishwas J organizes 14 verified technologies across 6 categories in **Skill Universe**:'],
         bullets: [
-          'Programming & Data: Python, SQL, JavaScript',
-          'Frontend & UI: HTML5, CSS3, Responsive UI',
-          'Security & Platforms: Web Security, Firebase Hosting & Setup',
-          'Resume PDF additions: Java, Flask, SQLite, Git, GitHub, and VS Code.',
+          'Programming Languages: Python, Java, JavaScript, SQL',
+          'Frontend Development: HTML5, CSS3, Responsive UI',
+          'Backend Development: Flask',
+          'Databases: SQLite, Firebase',
+          'Development Tools: Git, GitHub, VS Code',
+          'Security & Concepts: Web Security',
         ],
-        actions: [ACTION_PILLS.skills, ACTION_PILLS.projects, ACTION_PILLS.resume],
-        followUps: ['Explain CyberOptimus', 'Does he know Java?'],
+        actions: [
+          { label: 'Open Skill Universe', icon: 'fa-solid fa-diagram-project', kind: 'openSkillUniverse', view: 'universe' },
+          { label: 'Filter Databases', icon: 'fa-solid fa-database', kind: 'filterSkillCategory', categoryId: 'databases' },
+          ACTION_PILLS.projects,
+        ],
+        followUps: ['Highlight Flask in Skill Universe', 'Which projects use Python?', 'Does he know Java?'],
       };
     }
 
@@ -1348,8 +1530,8 @@
       '- Name: Vishwas J, Location: Kundapura, Karnataka, India.',
       '- Role: Third-year BCA student (2024-2027) at Dr. B.B. Hegde First Grade College, Kundapura. PUC: 90.3% (SV Pre-University College, Gangolli). SSLC: 78.88% (Stella Maris English Medium School, Gangolli).',
       '- Experience: Web Developer Intern at InAmigos Foundation (IAF), Aug 2026 - Present (Remote / India).',
-      '- Skills on site: Python, SQL, JavaScript, HTML5, CSS3, Responsive UI, Web Security, Firebase Setup (Resume also lists Java, Flask, SQLite, Git, GitHub, VS Code).',
-      '- Projects: AdaptIQ (adaptive web learning), CyberOptimus (Python/SQL/Web Security phishing & website scanner), Tech Manthan 6.0 (tech fest portal), Quiz Master (interactive quiz site).',
+      '- Skills in Skill Universe: Programming Languages (Python, Java, JavaScript, SQL), Frontend Development (HTML5, CSS3, Responsive UI), Backend Development (Flask), Databases (SQLite, Firebase), Development Tools (Git, GitHub, VS Code), Security & Concepts (Web Security).',
+      '- Projects: AdaptIQ (HTML5, CSS3, JavaScript, Responsive UI, Firebase, Git, GitHub), CyberOptimus (Python, Flask, SQL, SQLite, Web Security, HTML5, CSS3, JavaScript), Tech Manthan 6.0 (HTML5, CSS3, JavaScript, Responsive UI, Firebase, Git, GitHub), Quiz Master (HTML5, CSS3, JavaScript, Responsive UI, Git, GitHub).',
       '- Certifications: AI Fundamentals (IBM SkillsBuild), Introduction to Cloud Computing (Infosys Springboard), Python for Data Science (SWAYAM NPTEL), Lifelong Professional Skills (IBM SkillsBuild).',
       '- Contact: vishwaspoojary140@gmail.com | GitHub: github.com/VishwasPoojary | Resume: assets/vishwas_resume.pdf.',
       'If a requested fact about Vishwas J is not listed above, say it is not listed in his portfolio.',

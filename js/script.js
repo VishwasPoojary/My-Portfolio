@@ -35,6 +35,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* --- 1b. HERO POSTER WORDMARK FIT FALLBACK (for browsers without text-fit) --- */
+  const heroLockup = document.querySelector('.hero-bg-wordmark');
+  if (heroLockup && !(typeof CSS !== 'undefined' && CSS.supports && CSS.supports('text-fit', 'grow per-line-all'))) {
+    const fitHeroLockup = () => {
+      const lines = Array.from(heroLockup.querySelectorAll(':scope > .hero-word'));
+      if (lines.length === 0) return;
+
+      for (const line of lines) line.style.removeProperty('--text-fit-scale');
+      const containerW = heroLockup.clientWidth;
+      if (!containerW) return;
+
+      const widths = lines.map((line) => line.offsetWidth || 1);
+      const maxScaleForVh = Math.max(2.6, (window.innerHeight - 285) / 28);
+      const scales = widths.map((w) => Math.min(16, maxScaleForVh, (containerW * 0.985) / w));
+      lines.forEach((line, idx) => line.style.setProperty('--text-fit-scale', scales[idx].toFixed(3)));
+    };
+
+    fitHeroLockup();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(fitHeroLockup).observe(heroLockup);
+    } else {
+      window.addEventListener('resize', fitHeroLockup, { passive: true });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitHeroLockup);
+    }
+  }
+
   /* --- 2. RESPONSIVE FLOATING NAVIGATION & POPOVER MENU --- */
   const headerWrapper = document.getElementById('header-wrapper');
   const headerInner = headerWrapper ? headerWrapper.querySelector('.header-inner') : null;
@@ -234,98 +262,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* --- 6. INTERACTIVE SKILLS TECHNOLOGY DASHBOARD --- */
-  const skillTabs = Array.from(document.querySelectorAll('.skills-tab-btn'));
-  const skillsGridPanel = document.getElementById('skills-grid-panel');
-  const skillNodes = Array.from(document.querySelectorAll('.skill-node'));
-  const skillsCountPill = document.getElementById('skills-count-pill');
-  const inspectorTitle = document.getElementById('skill-inspector-title');
-  const inspectorRole = document.getElementById('skill-inspector-role');
-  const inspectorDetail = document.getElementById('skill-inspector-detail');
-
-  const selectSkillNode = (node) => {
-    if (!node) return;
-    skillNodes.forEach((item) => item.classList.toggle('is-selected', item === node));
-    if (inspectorTitle) inspectorTitle.textContent = node.dataset.skillName || '';
-    if (inspectorRole) inspectorRole.textContent = node.dataset.skillRole || '';
-    if (inspectorDetail) inspectorDetail.textContent = node.dataset.skillDetail || '';
-  };
-
-  const activateSkillTab = (tab, moveFocus = false) => {
-    if (!tab || !skillsGridPanel) return;
-    const filter = tab.dataset.skillFilter || 'all';
-
-    skillTabs.forEach((btn) => {
-      const isSelected = btn === tab;
-      btn.setAttribute('aria-selected', String(isSelected));
-      btn.tabIndex = isSelected ? 0 : -1;
-    });
-
-    skillsGridPanel.setAttribute('aria-labelledby', tab.id);
-    skillsGridPanel.classList.remove('is-switching');
-    void skillsGridPanel.offsetWidth;
-    skillsGridPanel.classList.add('is-switching');
-
-    let visibleCount = 0;
-    let firstVisibleNode = null;
-    let currentVisibleSelected = null;
-
-    skillNodes.forEach((node) => {
-      const matches = filter === 'all' || node.dataset.category === filter;
-      node.hidden = !matches;
-      if (matches) {
-        visibleCount += 1;
-        if (!firstVisibleNode) firstVisibleNode = node;
-        if (node.classList.contains('is-selected')) currentVisibleSelected = node;
-      }
-    });
-
-    if (!currentVisibleSelected && firstVisibleNode) {
-      selectSkillNode(firstVisibleNode);
-    }
-
-    if (skillsCountPill) {
-      skillsCountPill.textContent = `${visibleCount} ${visibleCount === 1 ? 'Technology' : 'Technologies'}`;
-    }
-
-    if (moveFocus) {
-      tab.focus();
-      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  };
-
-  if (skillTabs.length > 0) {
-    skillTabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activateSkillTab(tab, false));
-      tab.addEventListener('keydown', (e) => {
-        let nextIndex = null;
-        if (e.key === 'ArrowRight') nextIndex = (index + 1) % skillTabs.length;
-        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + skillTabs.length) % skillTabs.length;
-        else if (e.key === 'Home') nextIndex = 0;
-        else if (e.key === 'End') nextIndex = skillTabs.length - 1;
-
-        if (nextIndex !== null) {
-          e.preventDefault();
-          activateSkillTab(skillTabs[nextIndex], true);
-        }
-      });
-    });
-  }
-
-  skillNodes.forEach((node) => {
-    node.addEventListener('click', () => selectSkillNode(node));
-    node.addEventListener('focus', () => selectSkillNode(node));
-    if (finePointerHover) {
-      node.addEventListener('mouseenter', () => selectSkillNode(node));
-    }
-  });
+  /* --- 6. SKILL UNIVERSE (Initialized in js/skill-universe.js) --- */
 
   /* --- 7. MOVING PROJECTS CAROUSEL + KEYBOARD / PAUSE CONTROLS + DETAILS MODAL --- */
   const projectsWrapper = document.getElementById('projects-scroll-wrapper');
   const projectsTrack = document.getElementById('projects-scroll-track');
+  const projectsContainer = projectsWrapper?.closest('.scroll-row-container');
   const toggleMotionBtn = document.getElementById('projects-toggle-motion');
   const prevProjectBtn = document.getElementById('projects-prev');
   const nextProjectBtn = document.getElementById('projects-next');
+
+  const syncCarouselMask = () => {
+    if (!projectsContainer || !projectsWrapper) return;
+    projectsContainer.classList.toggle('is-scrolled-x', projectsWrapper.scrollLeft > 4);
+  };
 
   // Clone Set 1 cleanly so only unique cards live in source HTML while maintaining smooth seamless marquee
   let originalProjectCount = 0;
@@ -437,21 +387,39 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    let isInViewport = true;
+    const projectsSection = document.getElementById('projects');
+    if ('IntersectionObserver' in window && projectsSection) {
+      const projObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInViewport = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.05 }
+      );
+      projObserver.observe(projectsSection);
+    }
+
     function step(currentTime) {
       if (!lastTime) lastTime = currentTime;
       const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.05);
       lastTime = currentTime;
 
       const animationsOn = document.documentElement.getAttribute('data-animations') !== 'off';
-      if (!isDown && !isHovered && !isUserPaused && animationsOn) {
+      const modalActive = document.getElementById('project-detail-dialog')?.open === true;
+      if (!isDown && !isHovered && !isUserPaused && !modalActive && isInViewport && !document.hidden && animationsOn) {
         currentScroll = wrapOffset(currentScroll + speedInPxPerSec * deltaTime);
         projectsWrapper.scrollLeft = currentScroll;
       } else if (!isDown) {
         currentScroll = projectsWrapper.scrollLeft;
       }
+      syncCarouselMask();
 
       requestAnimationFrame(step);
     }
+    syncCarouselMask();
+    projectsWrapper.addEventListener('scroll', syncCarouselMask, { passive: true });
     requestAnimationFrame(step);
 
     projectsWrapper.addEventListener('mouseenter', () => {
@@ -555,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Developed collaboratively as a team web project with Firebase setup, hosting workflows, and interactive UI layout led by Vishwas J.',
         'Includes a dedicated collaborators showcase highlighting all contributing team members.',
       ],
-      tags: ['HTML', 'CSS', 'JavaScript', 'Firebase Setup'],
+      tags: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
       demoUrl: 'https://vishwaspoojary.github.io/AdaptIQ/',
       githubUrl: 'https://github.com/VishwasPoojary/AdaptIQ',
       collaboratorsUrl: 'collaborators.html',
@@ -567,9 +535,9 @@ document.addEventListener('DOMContentLoaded', () => {
       highlights: [
         'Evaluates website security posture with practical checks designed for quick inspection.',
         'Detects potential phishing indicators and supports structured file inspection workflows.',
-        'Built with Python backend logic, SQL storage, and web security fundamentals.',
+        'Built with Python/Flask backend logic, SQLite/SQL storage, and web security fundamentals.',
       ],
-      tags: ['Python', 'SQL', 'Web Security'],
+      tags: ['Python', 'Flask', 'SQLite', 'SQL', 'Web Security'],
       demoUrl: 'https://cyberoptimus.onrender.com',
       githubUrl: 'https://github.com',
       collaboratorsUrl: null,
@@ -583,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Contributed responsive web design, layout optimization, and interactive event user experience.',
         'Includes a team collaborators overview page crediting contributors.',
       ],
-      tags: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
+      tags: ['HTML', 'CSS', 'JavaScript', 'Firebase', 'Responsive UI'],
       demoUrl: 'https://vishwaspoojary.github.io/Tech-Manthan-6.0/',
       githubUrl: 'https://github.com/VishwasPoojary/Tech-Manthan-6.0',
       collaboratorsUrl: 'tech-manthan-collaborators.html',
@@ -607,7 +575,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectDialog = document.getElementById('project-detail-dialog');
   const projectDialogTitle = document.getElementById('project-detail-title');
   const projectDialogCat = document.getElementById('project-detail-category');
-  const projectDialogPreview = document.getElementById('project-detail-preview');
   const projectDialogSummary = document.getElementById('project-detail-summary');
   const projectDialogHighlights = document.getElementById('project-detail-highlights');
   const projectDialogTags = document.getElementById('project-detail-tags');
@@ -641,14 +608,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (projectDialogCat) projectDialogCat.textContent = data.category;
     if (projectDialogTitle) projectDialogTitle.textContent = data.title;
     if (projectDialogSummary) projectDialogSummary.textContent = data.summary;
-
-    if (projectDialogPreview) {
-      projectDialogPreview.replaceChildren();
-      const sourceCard = document.querySelector(`[data-project-card="${CSS.escape(projectId)}"] .project-preview`);
-      if (sourceCard) {
-        projectDialogPreview.appendChild(sourceCard.cloneNode(true));
-      }
-    }
 
     if (projectDialogHighlights) {
       projectDialogHighlights.replaceChildren();
@@ -687,33 +646,398 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!projectDialog.open) projectDialog.showModal();
   });
 
-  /* --- 8. CERTIFICATIONS FULL-SCREEN LIGHTBOX --- */
+  /* --- 8. CERTIFICATIONS ORGANIZATION INSPECTOR + ZOOMABLE LIGHTBOX --- */
+  const CERT_ORGANIZATIONS = {
+    ibm: {
+      id: 'ibm',
+      name: 'IBM SkillsBuild',
+      certs: [
+        {
+          id: 'ibm-ai',
+          title: 'AI Fundamentals: Foundations for Understanding AI',
+          shortTitle: 'AI Fundamentals',
+          src: 'IBM_AI_Fundamentals_Certificate_HQ.png',
+          issued: '15 JUL 2026',
+          status: 'Completed',
+          verifyUrl: 'https://www.credly.com/go/ELt88XJt',
+          verifyLabel: 'Verify on Credly',
+          details: 'Issued to Vishwas J · 15 JUL 2026 · Credly Verified',
+        },
+        {
+          id: 'ibm-lifelong',
+          title: 'Lifelong Professional Skills',
+          shortTitle: 'Lifelong Professional Skills',
+          src: 'LifeLong Professional.png',
+          issued: '15 JUL 2026',
+          status: 'Completed',
+          verifyUrl: 'https://www.credly.com/go/Mov1ixLg',
+          verifyLabel: 'Verify on Credly',
+          details: 'Issued to Vishwas J · 15 JUL 2026 · Credly Verified',
+        },
+      ],
+    },
+    infosys: {
+      id: 'infosys',
+      name: 'Infosys Springboard',
+      certs: [
+        {
+          id: 'infosys-cloud',
+          title: 'Introduction to Cloud Computing',
+          shortTitle: 'Introduction to Cloud Computing',
+          src: 'Infosys.png',
+          issued: 'July 9, 2026',
+          status: 'Completed',
+          verifyUrl: 'https://verify.onwingspan.com',
+          verifyLabel: 'Verify on Wingspan',
+          details: 'Awarded to Vishwas J · July 9, 2026 · Infosys Springboard',
+        },
+      ],
+    },
+    nptel: {
+      id: 'nptel',
+      name: 'SWAYAM NPTEL',
+      certs: [
+        {
+          id: 'nptel-python',
+          title: 'Python for Data Science',
+          shortTitle: 'Python for Data Science',
+          src: 'python_for_data_science_certificate.png',
+          issued: 'Jan–Feb 2025',
+          status: 'Elite (60%)',
+          verifyUrl: null,
+          verifyLabel: null,
+          details: 'IIT Madras · 4-Week Course · Roll No: NPTEL25CS60S437700352',
+        },
+      ],
+    },
+  };
+
   const certDialog = document.getElementById('cert-lightbox-dialog');
   const certTitleEl = document.getElementById('cert-lightbox-title');
   const certIssuerEl = document.getElementById('cert-lightbox-issuer');
+  const certSelectorBar = document.getElementById('cert-selector-bar');
+  const certMetaBar = document.getElementById('cert-meta-bar');
+  const certStage = document.getElementById('cert-lightbox-stage');
+  const certPanWrap = document.getElementById('cert-img-panwrap');
+  const certLoader = document.getElementById('cert-stage-loader');
   const certImgEl = document.getElementById('cert-lightbox-img');
+  const certVerifyLink = document.getElementById('cert-verify-link');
   const certExternalLink = document.getElementById('cert-lightbox-external');
+  const certZoomOutBtn = document.getElementById('cert-zoom-out');
+  const certZoomInBtn = document.getElementById('cert-zoom-in');
+  const certZoomResetBtn = document.getElementById('cert-zoom-reset');
+  const certZoomReadout = document.getElementById('cert-zoom-readout');
+  const certFullscreenBtn = document.getElementById('cert-fullscreen-btn');
 
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('.cert-lightbox-trigger');
-    if (!trigger || !certDialog) return;
+  if (certDialog && certImgEl) {
+    let activeOrg = null;
+    let activeCertIdx = 0;
+    let certScale = 1;
+    let certPanX = 0;
+    let certPanY = 0;
+    let isCertCssFs = false;
 
-    const src = trigger.dataset.certSrc;
-    const previewSrc = trigger.dataset.certPreview || src;
-    const title = trigger.dataset.certTitle || 'Certificate Preview';
-    const issuer = trigger.dataset.certIssuer || '';
-    if (!src) return;
+    const applyCertTransform = () => {
+      if (certScale <= 1.01) {
+        certScale = 1;
+        certPanX = 0;
+        certPanY = 0;
+      }
+      if (certPanWrap) {
+        certPanWrap.style.transform = `translate3d(${certPanX.toFixed(1)}px, ${certPanY.toFixed(1)}px, 0) scale(${certScale.toFixed(2)})`;
+      }
+      if (certStage) {
+        certStage.classList.toggle('is-zoomed', certScale > 1);
+      }
+      if (certZoomReadout) {
+        certZoomReadout.textContent = `${Math.round(certScale * 100)}%`;
+      }
+      if (certZoomOutBtn) certZoomOutBtn.disabled = certScale <= 1;
+      if (certZoomInBtn) certZoomInBtn.disabled = certScale >= 3;
+      if (certZoomResetBtn) certZoomResetBtn.disabled = certScale <= 1;
+    };
 
-    if (certTitleEl) certTitleEl.textContent = title;
-    if (certIssuerEl) certIssuerEl.textContent = issuer;
-    if (certImgEl) {
-      certImgEl.src = previewSrc;
-      certImgEl.alt = `${issuer} ${title} certificate`.trim();
+    const setCertZoom = (nextScale) => {
+      certScale = Math.max(1, Math.min(3, nextScale));
+      applyCertTransform();
+    };
+
+    const renderCertMeta = (org, cert) => {
+      if (!certMetaBar) return;
+      certMetaBar.replaceChildren();
+      [
+        { icon: 'fa-solid fa-building', text: org.name },
+        { icon: 'fa-regular fa-calendar-check', text: cert.issued },
+        { icon: 'fa-solid fa-circle-check', text: cert.status },
+        { icon: 'fa-solid fa-fingerprint', text: cert.details },
+      ].forEach((entry) => {
+        const pill = document.createElement('span');
+        pill.className = 'cert-meta-pill';
+        const ico = document.createElement('i');
+        ico.className = entry.icon;
+        ico.setAttribute('aria-hidden', 'true');
+        const txt = document.createElement('span');
+        txt.textContent = entry.text;
+        pill.append(ico, txt);
+        certMetaBar.appendChild(pill);
+      });
+    };
+
+    const renderSelectorBar = (org) => {
+      if (!certSelectorBar) return;
+      certSelectorBar.replaceChildren();
+      if (org.certs.length <= 1) {
+        certSelectorBar.hidden = true;
+        return;
+      }
+      certSelectorBar.hidden = false;
+      org.certs.forEach((cert, idx) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'cert-selector-tab';
+        tab.setAttribute('role', 'tab');
+        const isCurrent = idx === activeCertIdx;
+        tab.setAttribute('aria-selected', String(isCurrent));
+        tab.tabIndex = isCurrent ? 0 : -1;
+        tab.dataset.certIndex = String(idx);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = cert.shortTitle;
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'cert-selector-date';
+        dateSpan.textContent = cert.issued;
+        tab.append(titleSpan, dateSpan);
+
+        tab.addEventListener('click', () => selectCertificate(idx));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const nextIdx = (idx + dir + org.certs.length) % org.certs.length;
+            selectCertificate(nextIdx, { focusTab: true });
+          }
+        });
+        certSelectorBar.appendChild(tab);
+      });
+    };
+
+    const selectCertificate = (idx, { focusTab = false } = {}) => {
+      if (!activeOrg || !activeOrg.certs[idx]) return;
+      activeCertIdx = idx;
+      const cert = activeOrg.certs[idx];
+
+      setCertZoom(1);
+      if (certIssuerEl) certIssuerEl.textContent = activeOrg.name;
+      if (certTitleEl) certTitleEl.textContent = cert.title;
+      if (certExternalLink) {
+        certExternalLink.href = cert.src;
+        certExternalLink.setAttribute('aria-label', `Open full-resolution ${cert.shortTitle} image in new tab`);
+      }
+      if (certVerifyLink) {
+        if (cert.verifyUrl) {
+          certVerifyLink.href = cert.verifyUrl;
+          certVerifyLink.hidden = false;
+          const lbl = certVerifyLink.querySelector('span');
+          if (lbl) lbl.textContent = cert.verifyLabel || 'Verify';
+        } else {
+          certVerifyLink.hidden = true;
+          certVerifyLink.removeAttribute('href');
+        }
+      }
+
+      renderCertMeta(activeOrg, cert);
+      renderSelectorBar(activeOrg);
+
+      if (focusTab && certSelectorBar) {
+        const nextBtn = certSelectorBar.querySelector(`[data-cert-index="${idx}"]`);
+        nextBtn?.focus();
+      }
+
+      // Lazy load high-resolution original asset only when inspected
+      if (certLoader) certLoader.hidden = false;
+      certImgEl.classList.add('is-loading');
+      certImgEl.onload = () => {
+        if (certLoader) certLoader.hidden = true;
+        certImgEl.classList.remove('is-loading');
+      };
+      certImgEl.onerror = () => {
+        if (certLoader) certLoader.hidden = true;
+        certImgEl.classList.remove('is-loading');
+      };
+      certImgEl.src = cert.src;
+      certImgEl.alt = `${activeOrg.name} — ${cert.title} certificate awarded to Vishwas J`;
+      if (certImgEl.complete) {
+        if (certLoader) certLoader.hidden = true;
+        certImgEl.classList.remove('is-loading');
+      }
+    };
+
+    const openOrganizationCerts = (orgId) => {
+      const org = CERT_ORGANIZATIONS[orgId];
+      if (!org) return;
+      activeOrg = org;
+      activeCertIdx = 0;
+      selectCertificate(0);
+      if (!certDialog.open) certDialog.showModal();
+    };
+
+    document.addEventListener('click', (e) => {
+      const orgBtn = e.target.closest('.cert-org-inspect-btn');
+      if (!orgBtn) return;
+      openOrganizationCerts(orgBtn.dataset.certOrg);
+    });
+
+    certZoomInBtn?.addEventListener('click', () => setCertZoom(certScale + 0.35));
+    certZoomOutBtn?.addEventListener('click', () => setCertZoom(certScale - 0.35));
+    certZoomResetBtn?.addEventListener('click', () => setCertZoom(1));
+
+    // Double-click, drag pan, wheel, and multi-touch pinch zoom on certificate stage
+    if (certStage) {
+      const stagePtrs = new Map();
+      let panStart = null;
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+
+      certStage.addEventListener('dblclick', () => {
+        setCertZoom(certScale > 1.05 ? 1 : 1.85);
+      });
+
+      certStage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        stagePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try {
+          certStage.setPointerCapture(e.pointerId);
+        } catch {}
+
+        if (stagePtrs.size === 1 && certScale > 1) {
+          panStart = { x: e.clientX - certPanX, y: e.clientY - certPanY };
+          certStage.classList.add('is-dragging');
+        } else if (stagePtrs.size === 2) {
+          panStart = null;
+          certStage.classList.remove('is-dragging');
+          const [p1, p2] = Array.from(stagePtrs.values());
+          pinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+          pinchStartScale = certScale;
+        }
+      });
+
+      certStage.addEventListener('pointermove', (e) => {
+        if (!stagePtrs.has(e.pointerId)) return;
+        stagePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (stagePtrs.size === 1 && panStart && certScale > 1) {
+          certPanX = e.clientX - panStart.x;
+          certPanY = e.clientY - panStart.y;
+          applyCertTransform();
+        } else if (stagePtrs.size === 2) {
+          const [p1, p2] = Array.from(stagePtrs.values());
+          const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+          setCertZoom(pinchStartScale * (dist / pinchStartDist));
+        }
+      });
+
+      const releaseCertPtr = (e) => {
+        if (!stagePtrs.has(e.pointerId)) return;
+        stagePtrs.delete(e.pointerId);
+        try {
+          certStage.releasePointerCapture(e.pointerId);
+        } catch {}
+
+        if (stagePtrs.size === 1 && certScale > 1) {
+          const [rem] = Array.from(stagePtrs.values());
+          panStart = { x: rem.x - certPanX, y: rem.y - certPanY };
+          certStage.classList.add('is-dragging');
+        } else {
+          panStart = null;
+          certStage.classList.remove('is-dragging');
+        }
+      };
+
+      certStage.addEventListener('pointerup', releaseCertPtr);
+      certStage.addEventListener('pointercancel', releaseCertPtr);
+
+      certStage.addEventListener(
+        'wheel',
+        (e) => {
+          if (!e.ctrlKey && !e.metaKey && certScale <= 1) return;
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.22 : -0.22;
+          setCertZoom(certScale + delta);
+        },
+        { passive: false }
+      );
     }
-    if (certExternalLink) certExternalLink.href = src;
 
-    if (!certDialog.open) certDialog.showModal();
-  });
+    const syncCertFullscreenUI = () => {
+      const active = document.fullscreenElement === certDialog || isCertCssFs;
+      certDialog.classList.toggle('is-cert-fullscreen', active);
+      if (certFullscreenBtn) {
+        certFullscreenBtn.setAttribute('aria-expanded', String(active));
+        const ico = certFullscreenBtn.querySelector('i');
+        const lbl = certFullscreenBtn.querySelector('.cert-ctrl-label');
+        if (ico) ico.className = active ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+        if (lbl) lbl.textContent = active ? 'Exit Fullscreen' : 'Fullscreen';
+      }
+    };
+
+    const exitCertFullscreen = async () => {
+      if (document.fullscreenElement === certDialog && typeof document.exitFullscreen === 'function') {
+        try {
+          await document.exitFullscreen();
+        } catch {}
+      }
+      isCertCssFs = false;
+      syncCertFullscreenUI();
+    };
+
+    certFullscreenBtn?.addEventListener('click', async () => {
+      const active = document.fullscreenElement === certDialog || isCertCssFs;
+      if (active) {
+        await exitCertFullscreen();
+        return;
+      }
+      let nativeOk = false;
+      if (typeof certDialog.requestFullscreen === 'function') {
+        try {
+          await certDialog.requestFullscreen();
+          nativeOk = document.fullscreenElement === certDialog;
+        } catch {
+          nativeOk = false;
+        }
+      }
+      if (!nativeOk) isCertCssFs = true;
+      syncCertFullscreenUI();
+    });
+
+    document.addEventListener('fullscreenchange', syncCertFullscreenUI);
+
+    certDialog.addEventListener('keydown', (e) => {
+      if (!certDialog.open) return;
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setCertZoom(certScale + 0.35);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setCertZoom(certScale - 0.35);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setCertZoom(1);
+      } else if (e.key === 'ArrowRight' && activeOrg && activeOrg.certs.length > 1 && !e.target.closest('.cert-selector-tab')) {
+        selectCertificate((activeCertIdx + 1) % activeOrg.certs.length);
+      } else if (e.key === 'ArrowLeft' && activeOrg && activeOrg.certs.length > 1 && !e.target.closest('.cert-selector-tab')) {
+        selectCertificate((activeCertIdx - 1 + activeOrg.certs.length) % activeOrg.certs.length);
+      }
+    });
+
+    certDialog.addEventListener('close', () => {
+      if (certDialog.open) return;
+      if (isCertCssFs || document.fullscreenElement === certDialog) {
+        exitCertFullscreen();
+      }
+      setCertZoom(1);
+      certImgEl.removeAttribute('src');
+    });
+  }
 
   /* Fallback close handler for dialogs when Invoker Commands aren't supported natively */
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
@@ -921,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const quickItems = [
       { label: 'Recruiter View — Compact Executive Profile & Resume', tag: 'Overview', action: 'recruiter' },
       { label: 'About Me — BCA Student & Bento Overview', tag: 'Section', href: '#about' },
-      { label: 'Technical Skills — Python, SQL, JS, HTML, CSS', tag: 'Dashboard', href: '#skills' },
+      { label: 'Skill Universe — Python, Java, JS, Flask, SQLite, Firebase, Git', tag: 'Interactive', href: '#skills' },
       { label: 'AdaptIQ — Adaptive Learning Platform', tag: 'Project', href: '#projects' },
       { label: 'CyberOptimus — AI-Assisted Web Security', tag: 'Project', href: '#projects' },
       { label: 'Tech Manthan — Event Web Portal', tag: 'Project', href: '#projects' },
@@ -1097,18 +1421,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     rightCol.appendChild(eduCard);
 
-    // Certifications Card (reusing .cert-card nodes)
+    // Certifications Card (reads DOM cert-cards if present or verified organization credentials)
     const certCard = makeRecruiterCard('Certifications', 'fa-solid fa-award');
-    document.querySelectorAll('#certifications .cert-card').forEach((src) => {
-      const item = makeEl('div', 'recruiter-item');
-      const head = makeEl('div', 'recruiter-item-head');
-      head.append(
-        makeEl('span', 'recruiter-item-title', src.querySelector('.cert-title')?.textContent?.trim() || ''),
-        makeEl('span', 'recruiter-item-meta', src.querySelector('.cert-issuer')?.textContent?.trim() || '')
-      );
-      item.append(head);
-      certCard.appendChild(item);
-    });
+    const domCertCards = document.querySelectorAll('#certifications .cert-card');
+    if (domCertCards.length > 0) {
+      domCertCards.forEach((src) => {
+        const item = makeEl('div', 'recruiter-item');
+        const head = makeEl('div', 'recruiter-item-head');
+        head.append(
+          makeEl('span', 'recruiter-item-title', src.querySelector('.cert-title')?.textContent?.trim() || ''),
+          makeEl('span', 'recruiter-item-meta', src.querySelector('.cert-issuer')?.textContent?.trim() || '')
+        );
+        item.append(head);
+        certCard.appendChild(item);
+      });
+    } else {
+      Object.values(CERT_ORGANIZATIONS).forEach((org) => {
+        org.certs.forEach((cert) => {
+          const item = makeEl('div', 'recruiter-item');
+          const head = makeEl('div', 'recruiter-item-head');
+          head.append(
+            makeEl('span', 'recruiter-item-title', cert.shortTitle),
+            makeEl('span', 'recruiter-item-meta', org.name)
+          );
+          item.append(head);
+          certCard.appendChild(item);
+        });
+      });
+    }
     rightCol.appendChild(certCard);
 
     // Direct Contact Card (reusing contact details)
@@ -1161,4 +1501,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // Fallback backdrop outside-click close for all modal dialogs (alongside closedby="any")
+  document.querySelectorAll('dialog.modal-dialog').forEach((dlg) => {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg && dlg.open) {
+        dlg.close();
+      }
+    });
+  });
 });

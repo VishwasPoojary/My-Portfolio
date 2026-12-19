@@ -597,6 +597,15 @@
       } else if (act.kind === 'projectDetail') {
         setOpen(false, { restoreFocus: false });
         document.querySelector(`.project-details-btn[data-project-id="${act.projectId}"]`)?.click();
+      } else if (act.kind === 'highlightSkill') {
+        if (isNarrow) setOpen(false, { restoreFocus: false });
+        window.SkillUniverseAPI?.highlightSkill(act.skillId, { scroll: true, openUniverse: true });
+      } else if (act.kind === 'filterSkillCategory') {
+        if (isNarrow) setOpen(false, { restoreFocus: false });
+        window.SkillUniverseAPI?.filterByCategory(act.categoryId, { scroll: true });
+      } else if (act.kind === 'openSkillUniverse') {
+        if (isNarrow) setOpen(false, { restoreFocus: false });
+        window.SkillUniverseAPI?.openSection({ view: act.view || 'universe', scroll: true });
       } else if (act.kind === 'enableAdvanced') {
         openConsentView();
       }
@@ -1249,6 +1258,13 @@
         event.preventDefault();
         setOpen(false);
       }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!state.isOpen) return;
+      const gedionRoot = document.getElementById('gedion-root');
+      if (gedionRoot && gedionRoot.contains(event.target)) return;
+      setOpen(false, { restoreFocus: false });
     });
 
     renderConversationFeed();

@@ -13,12 +13,17 @@
     margin: 0 auto;
   }
 
+  .hero-stage {
+    inline-size: min(92dvw, 1420px);
+    max-inline-size: 1420px;
+  }
+
   .hero-media {
-    max-inline-size: 600px;
+    inline-size: min(680px, 76vw);
   }
 
   .hero-bg-img {
-    max-block-size: min(580px, calc(100dvh - var(--nav-height) - 4rem));
+    max-block-size: clamp(320px, calc(100dvh - 300px), 560px);
   }
 }
 
@@ -27,7 +32,7 @@
    ========================================================================== */
 @media (max-width: 1200px) {
   .hero-name {
-    font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+    font-size: clamp(2.35rem, 4.1vw, 3.35rem);
   }
 
   .bento-tile--story {
@@ -47,12 +52,8 @@
     margin-bottom: 3rem;
   }
 
-  .hero-editorial-inner {
-    gap: 1.25rem;
-  }
-
   .hero-media {
-    max-inline-size: min(440px, 46dvw);
+    inline-size: min(540px, 100%);
   }
 
   /* About Bento */
@@ -68,11 +69,6 @@
   .bento-tile--academic,
   .bento-tile--craft {
     grid-column: span 6;
-  }
-
-  /* Skills Dashboard */
-  .skills-dashboard-body {
-    grid-template-columns: 1fr;
   }
 
   /* Projects Header & Carousel */
@@ -117,10 +113,9 @@
   }
 
   /* Certifications & Contact */
-  .certs-grid,
-  .certs-gallery {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+  .certs-org-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 
   .contact-grid {
@@ -150,38 +145,17 @@
    ========================================================================== */
 @media (max-width: 900px) {
   .hero-editorial {
-    min-block-size: auto;
+    min-block-size: 100svh;
     align-items: center;
-    padding-block: 5.75rem 3.25rem;
-  }
-
-  .hero-editorial-inner {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
+    padding-block: 5.5rem 2.25rem;
   }
 
   .hero-media {
-    order: -1;
-    justify-self: center;
-    align-self: center;
-    inline-size: min(82dvw, 370px);
-    max-inline-size: 370px;
-    margin-block-end: 0.25rem;
+    inline-size: min(480px, 100%);
   }
 
   .hero-bg-img {
-    max-block-size: min(42dvh, 330px);
-  }
-
-  .hero-content {
-    align-items: center;
-    text-align: center;
-    margin-inline: auto;
-  }
-
-  .hero-cta-row,
-  .hero-social-list {
-    justify-content: center;
+    max-block-size: clamp(245px, 44dvh, 400px);
   }
 }
 
@@ -282,6 +256,14 @@
    4. Mobile Devices & Small Tablets (max-width: 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  main > section[id] {
+    scroll-margin-top: 80px;
+  }
+
   .site-header {
     padding: 0.65rem 0.85rem 0;
   }
@@ -320,17 +302,12 @@
   }
 
   .hero-name {
-    font-size: clamp(2.35rem, 8.5vw, 3.1rem);
+    font-size: clamp(2.2rem, 7.6vw, 2.95rem);
   }
 
   .hero-role-headline {
-    font-size: clamp(1.12rem, 4.4vw, 1.45rem);
-    margin-block-end: 0.9rem;
-  }
-
-  .hero-intro-copy {
-    font-size: 0.92rem;
-    margin-block-end: 1.4rem;
+    font-size: clamp(0.92rem, 3.6vw, 1.08rem);
+    margin-block-end: 0.78rem;
   }
 
   /* About Bento Grid */
@@ -358,25 +335,6 @@
     font-size: 0.94rem;
     line-height: 1.6;
     margin-bottom: 1.25rem;
-  }
-
-  /* Skills Dashboard */
-  .skills-dashboard {
-    padding: 1.35rem 1.1rem;
-  }
-
-  .skills-dashboard-top {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-  }
-
-  .skills-count-pill {
-    align-self: flex-start;
-  }
-
-  .skills-grid-panel {
-    grid-template-columns: 1fr;
   }
 
   /* Projects Carousel Cards */
@@ -445,8 +403,26 @@
   }
 
   /* Certifications */
-  .cert-card {
+  .certs-org-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-org-card {
     padding: 1.15rem;
+  }
+
+  .cert-lightbox-dialog {
+    padding: 1rem;
+    gap: 0.7rem;
+  }
+
+  .cert-lightbox-controls {
+    gap: 0.35rem;
+  }
+
+  .cert-lightbox-controls .cert-ctrl-label,
+  .cert-lightbox-controls .btn-sm span {
+    display: none;
   }
 
   /* Education Roadmap */
@@ -487,12 +463,11 @@
    ========================================================================== */
 @media (max-width: 600px) {
   .hero-media {
-    inline-size: min(86dvw, 335px);
-    max-inline-size: 335px;
+    inline-size: min(390px, 100%);
   }
 
   .hero-bg-img {
-    max-block-size: min(40dvh, 295px);
+    max-block-size: clamp(220px, 38dvh, 330px);
   }
 }
 
@@ -528,29 +503,24 @@
   }
 
   .hero-name {
-    font-size: clamp(2.15rem, 9.2vw, 2.75rem);
-    margin-block-end: 0.65rem;
+    font-size: clamp(2.05rem, 8.5vw, 2.55rem);
+    margin-block-end: 0.28rem;
   }
 
   .hero-role-headline {
-    font-size: 1.08rem;
-    line-height: 1.3;
-    margin-block-end: 0.8rem;
-  }
-
-  .hero-intro-copy {
-    font-size: 0.88rem;
-    margin-block-end: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.32;
+    margin-block-end: 0.72rem;
   }
 
   .hero-cta-row {
-    flex-direction: column;
-    width: 100%;
+    gap: 0.45rem;
   }
 
   .hero-cta-btn {
-    width: 100%;
-    justify-content: center;
+    padding: 0.38rem 0.78rem;
+    font-size: 0.75rem;
+    min-block-size: 34px;
   }
 
   /* About */
@@ -576,31 +546,12 @@
   }
 
   /* Certifications */
-  .cert-header {
-    gap: 0.75rem;
+  .cert-org-logo {
+    block-size: 42px;
   }
 
-  .cert-icon-box {
-    width: 40px;
-    height: 40px;
+  .cert-org-name {
     font-size: 1rem;
-  }
-
-  .cert-title {
-    font-size: 1rem;
-  }
-
-  .cert-action {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-  }
-
-  .cert-btn-group {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    width: 100%;
-    gap: 0.45rem;
   }
 
   /* Education Roadmap */
@@ -672,6 +623,7 @@
     padding: 1.15rem;
   }
 
+  .cert-lightbox-controls .cert-ctrl-label,
   .cert-lightbox-controls .btn-sm span {
     display: none;
   }
@@ -682,15 +634,11 @@
    ========================================================================== */
 @media (max-width: 375px) {
   .hero-name {
-    font-size: 2rem;
+    font-size: 1.92rem;
   }
 
   .hero-role-headline {
-    font-size: 1rem;
-  }
-
-  .hero-intro-copy {
-    font-size: 0.84rem;
+    font-size: 0.85rem;
   }
 
   .project-carousel-card {
@@ -726,7 +674,12 @@
   }
 
   .hero-name {
-    font-size: 1.8rem;
+    font-size: 1.78rem;
+  }
+
+  .hero-cta-btn {
+    padding: 0.35rem 0.68rem;
+    font-size: 0.72rem;
   }
 
   .about-ref-title {

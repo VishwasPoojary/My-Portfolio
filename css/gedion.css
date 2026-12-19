@@ -171,7 +171,7 @@ html[data-accent="emerald"] .gedion-root {
   transform: translateY(-50%) translateX(6px);
   padding: 0.42rem 0.84rem;
   border-radius: var(--radius-xs);
-  background: var(--surface-dialog);
+  background: var(--surface-popover, var(--surface-dialog));
   border: 1px solid var(--border-medium);
   color: var(--text-bright);
   font-family: var(--font-mono);
